@@ -14,8 +14,8 @@ $n\ge 2$ とします。ドリフトを $f$、有限個の実成分をもつ観�
 
 $$
 D_i=\partial_i-M_{f_i},\qquad
-\eta=\operatorname{div}f+|f|^2+|h|^2,\qquad
-L=\tfrac12\left(\sum_i D_i^2-M_\eta\right).
+\eta=\nabla\cdot f+|f|^2+|h|^2,\qquad
+L=\frac{1}{2}\left(\sum_i D_i^2-M_\eta\right).
 $$
 
 $L$ と各 $M_{h_j}$ が交換子 $[P,Q]=PQ-QP$ で生成する実 Lie 代数を $E$ とします。線形階数 $r$ は $M_{a\cdot x}\in E$ を満たすベクトル $a\in\mathbb R^n$ の空間の次元です。
