@@ -1,0 +1,89 @@
+\section{\bi{The Wong matrix is affine}{Wong 行列のアフィン性}}\label{sec:omega}
+\bi{Set $\omega_{ij}=\dd_i f_j-\dd_j f_i$ and $\Omega=(\omega_{ij})$.
+Skew symmetry and the cyclic identity $\dd_k\omega_{ij}+\dd_i\omega_{jk}+\dd_j\omega_{ki}=0$
+follow from the definition. The sign convention gives}
+{$\omega_{ij}=\dd_i f_j-\dd_j f_i$、$\Omega=(\omega_{ij})$ とおく。
+反対称性と巡回恒等式 $\dd_k\omega_{ij}+\dd_i\omega_{jk}+\dd_j\omega_{ki}=0$ は定義から従う。
+交換子の符号に注意すると次式を得る。}
+\begin{equation}\label{eq:Yi}
+ [D_j,D_i]=\omega_{ij},\qquad
+ Y_i=[L,D_i]=\sum_j\omega_{ij}D_j+
+ \tfrac12\left(\eta_i+\sum_j\dd_j\omega_{ij}\right).
+\end{equation}
+\bi{Subscripts on scalar functions denote derivatives unless a homogeneous part is specified.
+For $i,j<n$, both $Y_i\in E$ and $\omega_{ij}\in\F$. With
+$\alpha_i=[Y_i,p]/2=\sum_{s\in S}x_s\omega_{is}\in\F$, the cyclic identity gives}
+{スカラー関数の添字は斉次部と断らない限り偏微分を表す。
+$i,j<n$ なら $Y_i\in E$、$\omega_{ij}\in\F$ である。
+$\alpha_i=[Y_i,p]/2=\sum_{s\in S}x_s\omega_{is}\in\F$ とおくと、巡回恒等式から次式を得る。}
+\[
+ \dd_j\alpha_i-\dd_i\alpha_j=
+ (\E_S+\one_{i\in S}+\one_{j\in S})\,\omega_{ij}.
+\]
+\bi{The left side has degree at most one. On the quadratic part the right side multiplies by
+$2+\one_{i\in S}+\one_{j\in S}$ by Lemma~\ref{lem:support}.
+Thus $\omega_{ij}$ is affine and independent of $y$, by the definition of linear rank.
+For the last column we need the following observation.}
+{左辺の次数は高々 1 である。補題\ref{lem:support}より右辺は二次部に
+$2+\one_{i\in S}+\one_{j\in S}$ を掛ける。したがって $\omega_{ij}$ はアフィンであり、線形階数の定義から
+$y$ に依存しない。最終列には次の補題を用いる。}
+
+\begin{lemma}\label{lem:tail}
+\bi{If the visible coefficients of the first-order part of $Y\in E$ of order at most one
+are affine, its last coefficient is affine as well.}
+{$Y\in E$ が一階以下で、一階部の可視方向の係数がすべてアフィンなら、最終方向の係数もアフィンである。}
+\end{lemma}
+\begin{proof}
+\bi{By Lemma~\ref{lem:degree} the last coefficient $w$ is polynomial.
+Suppose its degree is $d\ge2$ and write $w_d$ for its top form.
+Let $Z=\xi_n$ and $Q=\ad_L^{d-1}Y/(d-1)!$.
+By \eqref{eq:poisson} the position gradient of $\sigma_d(Q)$ is $Z\nabla w_d(\xi)$.
+Indeed, the $d$ position derivatives kill the visible coefficients and the lower parts of $w$.
+The identity $(\xi\cdot\dd_x)^{d-1}\nabla w_d(x)=(d-1)!\nabla w_d(\xi)$ gives the factor.
+Starting with $L$ and repeatedly bracketing on the right with $Q$, the symbols at orders
+$2+j(d-1)$ are $T^j H$, where}
+{補題\ref{lem:degree}より最終方向の係数 $w$ は多項式である。
+次数を $d\ge2$ と仮定し、最高次部を $w_d$ とする。$Z=\xi_n$、
+$Q=\ad_L^{d-1}Y/(d-1)!$ とおく。\eqref{eq:poisson} より $\sigma_d(Q)$ の位置変数に関する勾配は $Z\nabla w_d(\xi)$ である。
+実際、位置変数で $d$ 回微分すると可視係数と $w$ の低次部は消え、
+$(\xi\cdot\dd_x)^{d-1}\nabla w_d(x)=(d-1)!\nabla w_d(\xi)$ が残る。
+$L$ から出発し、右から $Q$ との括弧を繰り返すと、$2+j(d-1)$ 階の記号は $T^jH$ となる。ここで $H,T$ は次で定める。}
+\[
+ H=|\xi|^2/2,\qquad T=Z\nabla w_d(\xi)\cdot\dd_\xi .
+\]
+\bi{For $d=2$, write $\nabla w_2=A\xi$ with $A$ real symmetric and nonzero.
+If some unit eigenvector $v$ of nonzero eigenvalue $\lambda$ has $v_n\ne0$,
+the line $\xi=tv$ is invariant and $T$ restricts to $\lambda v_nt^2\dd_t$.
+Otherwise $Ae_n=0$ by the spectral theorem. For a unit eigenvector of nonzero eigenvalue,
+the line $\xi=e_n+tv$ is invariant and $T$ restricts to $\lambda t\dd_t$.
+In both cases no iterate on the restricted $H$ vanishes. This contradicts the order bound.}
+{$d=2$ の場合、$\nabla w_2=A\xi$ と書くと $A$ は非零の実対称行列である。
+非零固有値 $\lambda$ の単位固有ベクトル $v$ で $v_n\ne0$ のものがあれば、
+直線 $\xi=tv$ は不変で、そこで $T$ は $\lambda v_nt^2\dd_t$ になる。
+なければスペクトル定理より $Ae_n=0$ である。非零固有値の単位固有ベクトルに対し、
+直線 $\xi=e_n+tv$ は不変で、$T$ は $\lambda t\dd_t$ になる。
+どちらも制限した $H$ への反復は消えず、微分階数の上限に反する。}
+
+\bi{If $d>2$ and a monomial of $w_d$ has $y$-exponent at most two, take $d-2$ visible derivatives
+leaving that monomial nonzero. On first-order coefficients these derivatives are realized by
+bracketing with visible $D_i$. Distinct surviving monomials remain distinct, so this reduces to $d=2$.}
+{$d>2$ で $w_d$ が $y$ の指数 2 以下の単項式を含むなら、それを消さないように可視方向に $d-2$ 回微分する。
+一階係数への微分は可視方向の $D_i$ との括弧で実現できる。残る異なる単項式は微分後も異なるので、$d=2$ に帰着する。}
+
+\bi{Otherwise write $w_d(\xi)=Z^s a(\xi')+O(Z^{s+1})$ with $s\ge3$ and $a\ne0$,
+where $O(Z^k)$ denotes divisibility by $Z^k$. Euler's identity gives $TH=dZw_d$.
+For $b=Z^j b_0(\xi')+O(Z^{j+1})$, $j\ge1$, $b_0\ne0$, we have}
+{残る場合、$w_d(\xi)=Z^s a(\xi')+O(Z^{s+1})$、$s\ge3$、$a\ne0$ と書く。
+$O(Z^k)$ は $Z^k$ で割り切れることを表す。Euler の恒等式から $TH=dZw_d$ である。
+$b=Z^j b_0(\xi')+O(Z^{j+1})$、$j\ge1$、$b_0\ne0$ に対し、次式が成り立つ。}
+\[
+ Tb=sj Z^{s+j-1}a b_0+O(Z^{s+j}).
+\]
+\bi{Only the $Z$ derivative contributes to the first term. Hence again the orders are unbounded.}
+{最低次項に寄与するのは $Z$ 微分だけである。したがってこの場合も微分階数は非有界になる。}
+\end{proof}
+
+\bi{Applying the lemma to each $Y_i$, $i<n$, proves that all of $\Omega$ is affine.
+We next determine where its linear part can be supported.}
+{各 $Y_i$（$i<n$）に補題を適用すると、$\Omega$ の全成分がアフィンになる。
+次にその一次部が残り得る場所を決める。}

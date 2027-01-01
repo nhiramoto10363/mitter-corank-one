@@ -1,0 +1,79 @@
+% Both editions share the statements, displays and cross-references.
+% Omit the path-dependent trailer identifier in this unencrypted PDF.
+\pdfvariable suppressoptionalinfo 512\relax
+\documentclass[a4paper,11pt]{article}
+\ifja
+  \usepackage{luatexja}
+  \newcommand{\bi}[2]{#2}
+  \renewcommand{\contentsname}{目次}
+  \renewcommand{\refname}{関連文献}
+\else
+  \newcommand{\bi}[2]{#1}
+\fi
+\usepackage[margin=26mm,headheight=16pt,headsep=9mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,xcolor,fancyhdr,needspace}
+\usepackage[unicode,colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\definecolor{ink}{HTML}{175B68}
+\definecolor{slate}{HTML}{475563}
+\hypersetup{pdftitle={\bi{The strong Mitter conjecture in linear corank one}{線形余階数 1 の強形 Mitter 予想}}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}MITTER\quad /\quad $r=n-1$}
+\fancyhead[R]{\small\color{slate}\bi{Research manuscript}{論文草稿}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt plus 1pt}
+\setcounter{tocdepth}{1}
+\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{0em}{1.8em}}
+\makeatother
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\numberwithin{equation}{section}
+\theoremstyle{definition}
+\newtheorem{theorem}{\bi{Theorem}{定理}}
+\newtheorem{lemma}{\bi{Lemma}{補題}}[section]
+\newtheorem{prop}[lemma]{\bi{Proposition}{命題}}
+\renewcommand{\proofname}{\bi{Proof}{証明}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathcal E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\dd}{\partial}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\step}[2]{\par\smallskip\noindent\textbf{\bi{#1}{#2}}\enspace}
+\begin{document}
+\noindent{\color{ink}\sffamily\small\bi{NONLINEAR FILTERING}{非線形フィルタリング}\quad /\quad
+\bi{ESTIMATION ALGEBRAS}{推定代数}}\par\medskip
+\noindent{\LARGE\bfseries\bi{The strong Mitter conjecture\\[3pt] in linear corank one}{線形余階数 1 の強形 Mitter 予想}}\par\medskip
+\noindent\bi{For an estimation algebra on $\R^n$ with smooth coefficients and identity diffusion covariance,
+we prove that finite dimension and linear rank $n-1$ force every multiplier to be affine.
+The proof starts from a quadratic multiplier of maximal Hessian rank and studies the remaining
+column of the Wong matrix. The same theorem is formalized in Lean~4. An appendix explains
+how the formal proof reduces smooth data to polynomial differential operators.}
+{拡散共分散が単位行列である $\R^n$ 上の滑らかな系について、有限次元推定代数の線形階数が $n-1$ ならば、
+すべての乗算元がアフィンであることを示す。Hessian の階数が最大の二次乗算元から出発し、
+Wong 行列の最終列を調べる。同じ定理を Lean~4 で形式化した。
+付録では、形式化で用いた滑らかな系から多項式係数微分作用素への帰着を説明する。}
+\input{proof/sections/01-statement}
+\input{proof/sections/02-support}
+\input{proof/sections/03-curvature}
+\input{proof/sections/04-splitting}
+\input{proof/sections/05-decoupled}
+\input{proof/sections/06-dilation}
+\input{proof/sections/07-correction}
+\input{proof/sections/08-weight}
+\input{proof/sections/09-conclusion}
+\appendix
+\input{proof/sections/10-reduction}
+\input{proof/references}
+\end{document}

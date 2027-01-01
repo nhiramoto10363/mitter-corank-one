@@ -1,0 +1,104 @@
+\section{\bi{The quartic potential and growth of weighted symbols}{ポテンシャルの四次部と重み付き記号の増大}}\label{sec:weight}
+\begin{lemma}\label{lem:quartic}
+\bi{In the setting of Lemma~\ref{lem:jacobi} the visible block of $\Omega$ is constant,
+$\deg\eta\le4$ and its quartic homogeneous part is $\eta_4=q^2$, where $q=u^\top Gu/2$.}
+{補題\ref{lem:jacobi}の状況で、$\Omega$ の可視ブロックは定数である。
+また $\eta$ は 4 次以下の多項式であり、$q=u^\top Gu/2$ とすると四次斉次部は $\eta_4=q^2$ となる。}
+\end{lemma}
+\begin{proof}
+\bi{All coefficients of the first-order part of $T$ in \eqref{eq:T} are constant.
+Write $\beta=\dd_y\varphi$. Subtract the visible derivatives and the appropriate
+multiple of $W$ from $T$, from $Y_s$ for $s\in S$, and from \eqref{eq:double}
+for $i,j$ in the $u$ block. The remaining multipliers are}
+{\eqref{eq:T} の $T$ の一階部の係数はすべて定数である。$\beta=\dd_y\varphi$ とおく。
+$T$、$s\in S$ に対する $Y_s$、および $u$ ブロックの添字 $i,j$ に対する \eqref{eq:double} から、
+可視方向の $D_\ell$ と $W$ の適切な定数倍を引くと次の乗算元が残る。}
+\begin{equation}\label{eq:residual}
+ \frac{\eta_y}{2}-\beta\varphi,\qquad
+ \frac{\eta_s}{2}-\omega_{sn}\varphi,\qquad
+ \frac{\eta_{ij}}{2}-\sum_\ell\omega_{i\ell}\omega_{j\ell}-G_{ji}\varphi
+ \quad\in\F .
+\end{equation}
+\bi{Thus $\eta_y$ and $\eta_s$ have degree at most two, and so do the $\eta_{ij}$
+in the $u$ block. Integration first along the $(x_S,y)$ directions and then along $u$
+gives $\deg\eta\le4$ with $\eta_4$ depending only on $u$.
+Indeed, the difference $\eta(x_S,u,y)-\eta(0,u,0)$ is a polynomial of degree at most three
+by integration on the line segment. Taylor's formula with integral remainder for
+$\eta(0,u,0)$ then gives degree at most four from its Hessian.
+At $x_S=0$ every multiplier has zero quadratic part. Compare the quadratic parts
+in the last expression in \eqref{eq:residual} and use $d=0$ to get}
+{したがって $\eta_y$ と $\eta_s$、および $u$ ブロック内の $\eta_{ij}$ はすべて 2 次以下である。
+実際、$(x_S,y)$ に関する線分上の積分から $\eta(x_S,u,y)-\eta(0,u,0)$ は 3 次以下の多項式である。
+また $\eta(0,u,0)$ には積分剰余を伴う Taylor の公式を用いる。Hessian が 2 次以下なので関数は 4 次以下である。
+よって $\eta$ は 4 次以下で $\eta_4$ は $u$ のみに依存する。
+$x_S=0$ ではすべての乗算元の二次部が消える。\eqref{eq:residual} の最後の式の二次部を比較し、
+$d=0$ を用いると}
+\[
+ \tfrac12\Hess_u\eta_4
+ =AA^\top+(Gu)(Gu)^\top+Gq
+ =AA^\top+\tfrac12\Hess_u(q^2).
+\]
+\bi{By Lemma~\ref{lem:compat}, $A=0$. Homogeneity then gives $\eta_4=q^2$.
+This includes the empty $u$ block, when both sides vanish.}
+{を得る。補題\ref{lem:compat}から $A=0$ であり、斉次性により $\eta_4=q^2$ となる。
+$u$ ブロックが空の場合は両辺とも零である。}
+\end{proof}
+
+\bi{If $G=0$, the matrix $\Omega$ is constant and $\deg\eta\le3$.
+Lemma~\ref{lem:energy} and the first closure test in Section~\ref{sec:zero} exclude this case.
+It remains to exclude $G\ne0$.}
+{$G=0$ なら $\Omega$ は定数で $\deg\eta\le3$ である。補題\ref{lem:energy}と
+第\ref{sec:zero}節の一つ目の閉包判定により、この場合は排除される。残るのは $G\ne0$ の場合である。}
+
+\step{A polynomial representative.}{多項式の参照ドリフト。}
+\bi{The drift $f^*=\Omega(0)^\top x/2+q e_n$ has the same Wong matrix as $f$.
+The difference is a gradient, as is seen by differentiating}
+{$f^*=\Omega(0)^\top x/2+q e_n$ の Wong 行列は $f$ のものと一致する。次式を微分すると
+$f-f^*$ が勾配であることが分かる。}
+\[
+ \chi(x)=\int_0^1 x\cdot(f-f^*)(tx)\,dt,\qquad \nabla\chi=f-f^* .
+\]
+\bi{Conjugation $P\mapsto e^{-\chi}Pe^\chi$ sends $D_i$ to $\dd_i-f_i^*$ and
+fixes every multiplier, in particular $\eta$. Here the potential is carried through the
+conjugation unchanged. It need not be the expression \eqref{eq:dmz} recomputed from $f^*$. It identifies $E$ with a finite-dimensional
+Lie algebra of polynomial differential operators, by Lemmas~\ref{lem:degree} and~\ref{lem:quartic}.
+The identity \eqref{eq:energy} is used only in the original coordinates and gauge.}
+{共役 $P\mapsto e^{-\chi}Pe^\chi$ は $D_i$ を $\dd_i-f_i^*$ に移し、$\eta$ を含む全乗算元を固定する。
+ここで共役後のポテンシャルには元の $\eta$ を使う。$f^*$ から \eqref{eq:dmz} を計算し直した値と一致する必要はない。
+補題\ref{lem:degree}と補題\ref{lem:quartic}により、共役後の $E$ は多項式係数微分作用素の有限次元
+Lie 代数となる。評価 \eqref{eq:energy} はゲージ変換前の系にのみ用いる。}
+
+\step{The weighted calculation.}{重み付きの計算。}
+\bi{Give positions weight one and derivatives weight two.
+A right-ordered monomial $x^\alpha\dd^\beta$ has weight $|\alpha|+2|\beta|$.
+At a given weight bound the symbol consists of terms of exactly that weight, with derivatives
+replaced by momenta. One derivative hitting a coefficient lowers the weight by three.
+Hence for bounds $a,b$ the commutator has weight at most $a+b-3$ and its symbol there
+is the Poisson bracket \eqref{eq:poisson} of the two symbols. All weights in the conjugated
+algebra are bounded since a finite basis suffices.}
+{位置の重みを 1、微分の重みを 2 とする。微分を右に置いた単項式 $x^\alpha\dd^\beta$ の重みは
+$|\alpha|+2|\beta|$ である。上限として指定した重みに等しい項を取り出し、微分を運動量に置き換えたものを
+その重みの記号とする。微分が一回係数に作用すると重みは 3 減る。したがって重みの上限がそれぞれ
+$a,b$ なら交換子の重みは $a+b-3$ 以下で、その重みの記号は両記号の Poisson 括弧 \eqref{eq:poisson}
+である。共役後の代数には有限基底があるので、重みには共通の上限がある。}
+
+\bi{Write $(\xi_S,\zeta,Z)$ for the momenta dual to $(x_S,u,y)$.
+The weight-two symbols of the visible $D_i$ are the corresponding momenta.
+At weight four the terms $q^2$ from the drift square and $\eta_4$ cancel in $L$, leaving}
+{$(x_S,u,y)$ に双対な運動量を $(\xi_S,\zeta,Z)$ と書く。可視方向の $D_i$ の重み 2 の記号は
+対応する運動量である。$L$ の重み 4 ではドリフトの平方から来る $q^2$ と $\eta_4$ が相殺し、次の記号が残る。}
+\begin{equation}\label{eq:ell}
+ \ell=\tfrac12(|\xi_S|^2+|\zeta|^2+Z^2)-qZ .
+\end{equation}
+\bi{Choose a unit eigenvector $v$ of $G$ with eigenvalue $\lambda\ne0$.
+We have $\{\ell,Z\}=0$ and $\{\ell,v\cdot u\}=v\cdot\zeta$, so}
+{$G$ の非零固有値 $\lambda$ に属する単位固有ベクトル $v$ を選ぶ。$\{\ell,Z\}=0$、$\{\ell,v\cdot u\}=v\cdot\zeta$ なので}
+\begin{equation}\label{eq:weighted-growth}
+ \{\ell,v\cdot\zeta\}=\lambda(v\cdot u)Z,\qquad
+ \{\ell,\{\ell,(v\cdot u)Z^j\}\}=\lambda(v\cdot u)Z^{j+1}.
+\end{equation}
+\bi{Consequently the $(2j-1)$-fold bracket with $L$ starting at $v\cdot D_u$
+has nonzero symbol $\lambda^j(v\cdot u)Z^j$ at weight $2j+1$ for every $j\ge1$.
+This contradicts the bound.}
+{である。したがって $v\cdot D_u$ から始めて $L$ との括弧を $2j-1$ 回取ると、
+すべての $j\ge1$ で重み $2j+1$ の記号は $\lambda^j(v\cdot u)Z^j\ne0$ となる。これは上限に反する。}

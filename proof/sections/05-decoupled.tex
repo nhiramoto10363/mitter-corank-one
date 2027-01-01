@@ -1,0 +1,84 @@
+\section{\bi{A vanishing last column}{最終列が零の場合}}\label{sec:zero}
+\bi{We first record the point where global smoothness and the specific form of $\eta$ enter.}
+{まず、大域的な滑らかさと $\eta$ の具体形を使う箇所を明確にする。}
+\begin{lemma}\label{lem:energy}
+\bi{Suppose $\eta$ is polynomial of degree at most three in a subset of the coordinates,
+with smooth coefficients in the other coordinates. In those variables $\eta$ has degree at most two
+and each $h_j$ has degree at most one.}
+{一部の座標について $\eta$ が 3 次以下の多項式で、残りの座標について係数が滑らかとする。
+その変数群について $\eta$ は 2 次以下、各 $h_j$ は 1 次以下である。}
+\end{lemma}
+\begin{proof}
+\bi{For $F=\eta-|h|^2=\Div f+|f|^2$ and real $\psi\in C_c^\infty(\R^n)$, integration by parts gives}
+{$F=\eta-|h|^2=\Div f+|f|^2$ とし、実数値の $\psi\in C_c^\infty(\R^n)$ を取る。部分積分により次の評価を得る。}
+\begin{equation}\label{eq:energy}
+ \int\psi^2 F=\int|\psi f-\nabla\psi|^2-\int|\nabla\psi|^2
+ \ \ge-\int|\nabla\psi|^2 .
+\end{equation}
+\bi{If the top homogeneous part $F_d$ in the selected variables has positive degree and
+$F_d(a,b)<0$, then $F$ tends uniformly to $-\infty$ on balls of a fixed small radius
+centered at $(ta,b)$ as $t\to+\infty$.
+Indeed, after division by $t^d$ the limit at offsets $(z,w)$ is $F_d(a,b+w)$,
+uniformly on compact sets of offsets. Translating a fixed nonzero test function supported
+in such a ball contradicts \eqref{eq:energy}.
+By Lemma~\ref{lem:degree} the fourth-degree part is the negative sum of squares of the quadratic
+parts of $h_j$. It must vanish. The cubic part of $\eta$ must then vanish too, by oddness.}
+{選んだ変数群に関する最高次部 $F_d$ が正の次数をもち $F_d(a,b)<0$ なら、
+$(ta,b)$ を中心とする十分小さい固定半径の球上で $t\to+\infty$ のとき $F$ は一様に $-\infty$ に向かう。
+実際、中心からの変位を $(z,w)$ とすると、$t^d$ で割った極限は $F_d(a,b+w)$ であり、
+変位のコンパクト集合上で一様である。球に台をもつ非零の試験関数を平行移動して \eqref{eq:energy} に矛盾する。
+補題\ref{lem:degree}より四次部は各 $h_j$ の二次部の平方和に負号を付けたものなので、零でなければならない。
+次に $\eta$ の三次部も奇性により消える。}
+\end{proof}
+
+\step{Two closure tests.}{二つの閉包判定。}
+\bi{If $\Omega$ is constant and $\deg\eta\le 2$ in all variables,
+Lemma~\ref{lem:energy} puts every $h_j$ in the space}
+{$\Omega$ が定数で $\eta$ が全変数について 2 次以下なら、補題\ref{lem:energy}から各 $h_j$ は次の空間に属する。}
+\[
+ V_I=\Span_{\R}\{L,1,x_i,D_i:i\in I\},\qquad I=\{1,\ldots,n\}.
+\]
+\bi{The same holds with $I=\{1,\ldots,n-1\}$ if $\Omega$ is constant with zero last column,
+$\eta=P_2(x')+g_0(y)$ with $\deg P_2\le2$, and all $h_j$ are affine in $x'$ alone.
+In either case \eqref{eq:gradient} and \eqref{eq:Yi} give Lie closure.
+Thus $E\subseteq V_I$. The second-order symbol of $L$ and the independent first-order
+symbols of $D_i$ show that all multipliers in $V_I$ are affine, contradicting \eqref{eq:support}.}
+{また、$\Omega$ が定数で最終列が零、$\eta=P_2(x')+g_0(y)$、$\deg P_2\le2$ であり、
+各 $h_j$ が $x'$ のみのアフィン関数なら、$I=\{1,\ldots,n-1\}$ として同様の所属が成り立つ。
+いずれも \eqref{eq:gradient} と \eqref{eq:Yi} により $V_I$ は括弧で閉じ、$E\subseteq V_I$ となる。
+$L$ の二階記号は非零で、$D_i$ の一階記号は一次独立なので $V_I$ 内の乗算元はアフィンであり、\eqref{eq:support} に矛盾する。}
+
+\step{Application to the first row.}{第 1 行への適用。}
+\bi{Suppose $\Omega$ is constant with zero last column.
+Equation \eqref{eq:Yi} gives $\eta_i\in\F$ for $i<n$. Integrating in $x'$ shows that
+$\eta$ has degree at most three in $x'$.
+Lemma~\ref{lem:energy} lowers this to two and removes all visible quadratic terms of each $h_j$.}
+{$\Omega$ が定数で最終列が零とする。\eqref{eq:Yi} より $i<n$ で $\eta_i\in\F$ である。
+$x'$ に関して積分すれば $\eta$ は $x'$ について 3 次以下であり、補題\ref{lem:energy}より 2 次以下になる。
+同時に各 $h_j$ の可視二次項が消える。}
+
+\bi{If no multiplier $(y+a)^2$ belongs to $\F$, no multiplier can have a $y^2$ term
+after removal of its visible affine part when this is its only quadratic term.
+Indeed one could complete the square. This applies to the $h_j$ and to the $\eta_i$ for $i<n$,
+since there are no mixed $x_i y$ terms. A residual linear $y$ term is also impossible.
+Hence the second closure test applies.}
+{どの $a$ に対しても $(y+a)^2\notin\F$ とする。二次項が $y^2$ の倍数だけである乗算元では、
+可視アフィン部を引いて平方完成できるため、その倍数は零である。
+混合項 $x_i y$ はないので、この議論を各 $h_j$ と可視方向の $\eta_i$ に適用できる。
+残る $y$ の一次項も許されず、二つ目の閉包判定に帰着する。}
+
+\bi{Otherwise translate $y$ so $y^2\in\F$. With $U=yD_n$ and $T=y\dd_y$ we have}
+{そうでなければ $y$ を平行移動して $y^2\in\F$ とする。$U=yD_n$、$T=y\dd_y$ とおくと、次の関係が成り立つ。}
+\[
+ U\in E,\qquad [L,U]=D_n^2+\tfrac12T\eta,\qquad
+ [U,[L,U]]+2[L,U]=\tfrac12 T(T+2)\eta\in\F .
+\]
+\bi{At $x'=0$ the last expression is $b_1y+b_2y^2$.
+The smooth solution for $\eta(0,y)$ is a constant plus $2b_1y/3+b_2y^2/4$,
+since the singular solution $y^{-2}$ is excluded on both half-lines.
+Integrating $\eta_i$ along the visible segment from $0$ to $x'$ gives total degree at most three for $\eta$.
+Lemma~\ref{lem:energy} and the first closure test finish this case.}
+{$x'=0$ に制限すると最後の式は $b_1y+b_2y^2$ となる。
+両半直線で特異解 $y^{-2}$ が除かれるので、滑らかな解 $\eta(0,y)$ は定数と $2b_1y/3+b_2y^2/4$ の和である。
+可視方向の $\eta_i$ を $0$ から $x'$ までの線分上で積分すると $\eta$ の全次数は高々 3 になる。
+補題\ref{lem:energy}と一つ目の閉包判定を適用すればよい。}

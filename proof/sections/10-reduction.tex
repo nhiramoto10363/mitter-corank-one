@@ -1,0 +1,361 @@
+\Needspace{16\baselineskip}
+\section{\bi{Reduction to polynomial operators in Lean}{Lean における多項式係数作用素への帰着}}\label{sec:reduction}
+
+\bi{Here we give a second route from smooth coefficients to the algebraic part of the proof.
+Start in the coordinates of Section~\ref{sec:support} with $y=x_n$ and $D_i\in E$ for $i<n$.
+We use neither the existence of a quadratic multiplier nor the conclusions about $\Omega$
+in Sections~\ref{sec:omega}--\ref{sec:weight}. In this appendix we write $M_g$ explicitly.}
+{ここでは、滑らかな係数から証明の代数的な部分に入る別の方法を述べる。
+第\ref{sec:support}節の座標を用い、$y=x_n$、$i<n$ で $D_i\in E$ とする。
+二次乗算元の存在も、第\ref{sec:omega}節から第\ref{sec:weight}節で得た $\Omega$ に関する結論も用いない。
+付録では乗算作用素を $M_g$ と明記する。}
+
+\begin{prop}\label{prop:reduction}
+\bi{Under the hypotheses of Theorem~\ref{thm:main}, $h_j$ are polynomials.
+There are polynomials $F_i$ and $\theta$ such that the real Lie algebra generated on smooth functions by}
+{定理\ref{thm:main}の仮定の下で各 $h_j$ は多項式である。また、多項式 $F_i,\theta$ が存在して、
+滑らかな関数上で次の作用素が生成する実 Lie 代数は有限次元であり、$E$ と同じ乗算元をもつ。}
+\[
+ L_*=\tfrac12\left(\sum_i(\dd_i-M_{F_i})^2-M_\theta\right),\qquad M_{h_j}
+\]
+\bi{is finite-dimensional and has the same multipliers as $E$.
+Furthermore, $B=\theta-\sum_j h_j^2$ satisfies}
+{さらに $B=\theta-\sum_j h_j^2$ は次の条件を満たす。}
+\begin{equation}\label{eq:ball}
+ \forall\varepsilon>0\quad\exists c\in\R\quad\forall x\in\R^n\quad
+ \exists z\in\R^n\qquad \|z\|<\varepsilon,\qquad B(x+z)\ge c .
+\end{equation}
+\end{prop}
+
+\bi{Condition \eqref{eq:ball} is invariant under invertible affine substitutions.
+A sufficiently small ball about zero maps inside any prescribed ball about zero
+under the inverse linear map. We prove the proposition in several steps.}
+{条件 \eqref{eq:ball} は可逆アフィン変換の下で保たれる。
+指定された原点中心の球に対し、十分小さい原点中心の球を逆線形写像で移せばその中に入るからである。
+以下、段階を追って命題を証明する。}
+
+\subsection{\bi{Recovering polynomial coefficients}{係数の多項式性}}
+
+\bi{Write $\delta_i T=[T,M_{x_i}]$ and $A_k(T)=\ad_L^k T$.
+The coordinate multiplier used in this test need not belong to $E$.
+Each $\delta_i$ is a derivation of the bracket. Some power of it kills every generator,
+so by Leibniz's rule every Lie word is killed by a sufficiently large power.
+Taking a finite basis gives a common exponent on $E$. Since $\delta_i L=D_i$
+and $\delta_i^2 L=1$, we have}
+{$\delta_i T=[T,M_{x_i}]$、$A_k(T)=\ad_L^k T$ と書く。
+ここで用いる座標の乗算作用素は $E$ に属さなくてもよい。
+$\delta_i$ は括弧の導分であり、各生成元はその有限回の反復で消える。
+Leibniz 則により各反復交換子も十分多く反復すれば消え、有限基底を取れば $E$ 上で共通の指数を選べる。
+$\delta_i L=D_i$、$\delta_i^2 L=1$ から次式が従う。}
+\begin{equation}\label{eq:delta}
+ \delta_i^{k+1}[L,T]=[L,\delta_i^{k+1}T]+(k+1)[D_i,\delta_i^k T].
+\end{equation}
+\bi{It follows that $\delta_i^k A_k(M_u)=k!M_{\dd_i^k u}$.
+If $\delta_j T=M_{w_j}$ for every $j$, induction gives}
+{したがって $\delta_i^k A_k(M_u)=k!M_{\dd_i^k u}$ となる。
+すべての $j$ について $\delta_j T=M_{w_j}$ なら、帰納法により次の二式を得る。}
+\begin{align}
+ \delta_i^{k+1}A_k(T)&=(k+1)!\,M_{\dd_i^k w_i},\label{eq:pure}\\
+ [D_i,\delta_i^k\delta_j A_k(T)]
+   &=k!\,M_{\dd_i^{k+1}w_j+k\dd_j\dd_i^k w_i}.\label{eq:mixed}
+\end{align}
+\bi{For the second identity first apply $\delta_j$ to $[L,A_k(T)]$.
+For $U_k=\delta_i^k\delta_j A_k(T)$ we have}
+{二式目を示すため、まず $[L,A_k(T)]$ に $\delta_j$ を作用させる。
+$U_k=\delta_i^k\delta_j A_k(T)$ とおけば次式を得る。}
+\[
+ U_{k+1}=[L,\delta_i U_k]+(k+1)[D_i,U_k]+[D_j,\delta_i^{k+1}A_k(T)] .
+\]
+\bi{Here $\delta_i$ commutes with $\delta_j$ and $\ad_{D_j}$ since
+$[D_j,M_{x_i}]$ is constant. Starting at $U_0=M_{w_j}$, \eqref{eq:pure} shows
+inductively that $U_k$ is a multiplier, so the first term vanishes.
+Commuting this recurrence with $D_i$ gives \eqref{eq:mixed} by induction.
+For $T\in E$ and large $k$, the left sides of \eqref{eq:pure} and \eqref{eq:mixed}
+both vanish. The former kills the second summand on the right of the latter.
+Hence all sufficiently high pure derivatives of each $w_j$ vanish. The analogous
+conclusion for $u$ follows from the formula for $A_k(M_u)$ when $M_u\in E$.
+In particular all $h_j$ are polynomial.}
+{$[D_j,M_{x_i}]$ は定数なので、$\delta_i$ は $\delta_j$ および $\ad_{D_j}$ と可換である。
+$U_0=M_{w_j}$ から出発すると \eqref{eq:pure} により各 $U_k$ は帰納的に乗算作用素となり、第一項が消える。
+この漸化式と $D_i$ の交換子を取ると、帰納法で \eqref{eq:mixed} が従う。
+$T\in E$ で $k$ が十分大きければ、\eqref{eq:pure} と \eqref{eq:mixed} の左辺はともに消える。
+前者により後者の右辺の第二項も消えるので、各 $w_j$ の十分高階の純偏微分はすべて零になる。
+$M_u\in E$ のときの $u$ に対しても、$A_k(M_u)$ の式から同じ結論を得る。
+特に各 $h_j$ は多項式である。}
+
+\bi{More generally, a smooth function is polynomial if, in each coordinate separately,
+some pure derivative is polynomial. Indeed, one can induct on the sum of the required orders.
+When passing to a first derivative with positive required order, that order drops by one
+and the others stay unchanged. At order zero the assertion is immediate.
+To recover a function from its polynomial gradient $b$, integrate $x\cdot b(tx)$
+from $t=0$ to $1$ and add its value at the origin.}
+{一般に、各座標方向である階数の純偏微分が多項式なら、その滑らかな関数も多項式である。
+必要な階数の総和に関して帰納法を用いればよい。必要な階数が正の方向に一度微分すると、
+その階数だけが 1 減り、ほかの階数は変わらない。ある方向で階数が零なら結論は直ちに従う。
+勾配 $b$ が多項式と分かれば、$x\cdot b(tx)$ を $t=0$ から $1$ まで積分し、
+もとの関数の原点での値を加えればよい。}
+
+\subsection{\bi{Changing the drift while fixing the potential}{ポテンシャルを保つドリフトの変換}}
+
+\bi{For every visible $i$, the coefficients of $Y_i$ in \eqref{eq:Yi} are polynomial
+in order one. Skew symmetry therefore makes the entire matrix $\Omega$ polynomial.
+Write $\omega_{ij,r}$ for the part of homogeneous degree $r$ and put}
+{可視方向 $i$ に対して \eqref{eq:Yi} の $Y_i$ の一階係数は多項式である。
+反対称性から $\Omega$ の全成分が多項式となる。$\omega_{ij}$ の $r$ 次斉次部を
+$\omega_{ij,r}$ と書いて次のようにおく。}
+\[
+ F_j(x)=\sum_{r\ge0}\frac{1}{r+2}\sum_i x_i\omega_{ij,r}(x).
+\]
+\bi{The cyclic identity gives
+$\dd_k\omega_{ij,r}-\dd_j\omega_{ik,r}=\dd_i\omega_{kj,r}$.
+Thus $\dd_k F_j-\dd_j F_k=\omega_{kj}$ by Euler's identity.
+On $\R^n$ there is a smooth $v$ with $\nabla v=f-F$, for example
+$v(x)=\int_0^1 x\cdot(f-F)(tx)\,dt$.
+Conjugating $T$ to $e^{-v}Te^v$ sends $D_i$ to $\dd_i-M_{F_i}$ and fixes every
+multiplication operator. In particular the original $\eta$ in \eqref{eq:dmz} is retained.
+From now on $D_i,L,E$ denote the conjugated objects.}
+{巡回恒等式から $\dd_k\omega_{ij,r}-\dd_j\omega_{ik,r}=\dd_i\omega_{kj,r}$ である。
+したがって Euler の恒等式より $\dd_k F_j-\dd_j F_k=\omega_{kj}$ を得る。
+$\R^n$ 上で $\nabla v=f-F$ となる滑らかな $v$ が存在し、
+例えば $v(x)=\int_0^1 x\cdot(f-F)(tx)\,dt$ と取れる。
+共役 $T\mapsto e^{-v}Te^v$ により $D_i$ は $\dd_i-M_{F_i}$ に移り、乗算作用素はすべて固定される。
+特に \eqref{eq:dmz} の $\eta$ はもとのままである。以下では共役後の対象を $D_i,L,E$ と書く。}
+
+\bi{Write $T\equiv S$ when $T-S$ maps polynomials to polynomials.
+This relation respects linear combinations and commutation with any operator preserving
+polynomials, in particular $D_i$. We will not assume this for commutation with $L$.
+If $T=\sum_j M_{w_j}D_j+M_u$ belongs to $E$, each $w_j$ is polynomial. We claim}
+{$T-S$ が多項式を多項式に移すことを $T\equiv S$ と書く。
+この関係は線形結合と、多項式を保つ任意の作用素、特に $D_i$ との交換子で保たれる。
+$L$ との交換子に関してはこの性質を仮定できない。
+$T=\sum_j M_{w_j}D_j+M_u\in E$ なら各 $w_j$ は多項式なので、次式が成り立つ。}
+\begin{equation}\label{eq:scalar}
+ \delta_i^k A_k(T)\equiv k!\,M_{\dd_i^k u}.
+\end{equation}
+\bi{For $k=0$ this follows directly. In the induction step \eqref{eq:delta}
+has a term $[L,\delta_i^{k+1} A_k(T)]$ which preserves polynomials by
+\eqref{eq:pure} and \eqref{eq:gradient}. The other term gives the next derivative.
+For large $k$ the left side of \eqref{eq:scalar} vanishes.
+Applying the difference to $1$ proves that $\dd_i^k u$ is polynomial for each $i$.
+The preceding criterion now gives polynomiality of $u$. In particular, applying this
+to the scalar part of $Y_i$ in \eqref{eq:Yi} shows that $\eta_i$ is polynomial for every $i<n$.}
+{$k=0$ では明らかである。帰納段階で \eqref{eq:delta} に現れる
+$[L,\delta_i^{k+1}A_k(T)]$ は \eqref{eq:pure} と \eqref{eq:gradient} により多項式を保つ。
+残る項が次の微分を与える。十分大きい $k$ で \eqref{eq:scalar} の左辺は消える。
+両辺の差を $1$ に作用させると、各 $i$ で $\dd_i^k u$ が多項式と分かる。
+前項の判定により $u$ は多項式である。特に \eqref{eq:Yi} の $Y_i$ のスカラー項に適用すると、
+$i<n$ で $\eta_i$ が多項式となる。}
+
+\subsection{\bi{An operator acting in the last direction}{最終方向に作用する元がある場合}}
+
+\bi{Call $g$ a test function here if all its visible first derivatives are polynomial.
+This class contains $\eta$ and is closed under differentiation.
+Set $\delta=\delta_n$ and write $D_y=D_n$.
+Consider operators $T$ preserving polynomials and polynomials $p$ with}
+{ここでは可視方向の一階偏微分がすべて多項式である関数 $g$ を試験に用いる。
+このクラスは $\eta$ を含み微分で閉じる。$\delta=\delta_n$、$D_y=D_n$ と書く。
+多項式を保つ作用素 $T$ と多項式 $p$ の組で、次の条件を満たすものを考える。}
+\begin{equation}\label{eq:vertical}
+ \delta T=M_p,\qquad [T,M_g]\equiv M_{p g_y}
+ \qquad\bi{\text{for every such }g}{\text{上のすべての }g\text{ に対して}} .
+\end{equation}
+\bi{We call $p$ the last coefficient of such a $T$. Polynomial first-order operators qualify,
+as do some operators of higher order in the visible directions.
+The pairs are closed under linear combinations and $(T,p)\mapsto([D_i,T],\dd_i p)$
+by Jacobi and $[D_i,M_g]=M_{\dd_i g}$. Since the kinetic part $\sum D_i^2/2$ preserves
+polynomials, we have}
+{この $p$ を $T$ の最終係数と呼ぶ。多項式係数の一階作用素のほかに、
+可視方向に高階の微分を含む作用素も扱える。
+Jacobi 恒等式と $[D_i,M_g]=M_{\dd_i g}$ により、このような組は線形結合と
+$(T,p)\mapsto([D_i,T],\dd_i p)$ で閉じる。$\sum D_i^2/2$ は多項式を保つので次式を得る。}
+\begin{equation}\label{eq:potential}
+ [L,T]\equiv\tfrac12 M_{p\eta_y}.
+\end{equation}
+
+\bi{Suppose some $T\in E$ satisfies \eqref{eq:vertical} with $p\ne0$. Choose one of least
+total degree in $p$. Since $D_i\in E$ for $i<n$, minimality forces $p=p(y)$.
+Let $d=\deg p$. If $d\ge2$, put $Q=A_{d-1}(T)$. The proof of \eqref{eq:pure} uses only
+$\delta T=M_p$ in this direction, so $\delta^d Q=d!M_{\dd_y^{d-1}p}=aM_y+b$ with $a\ne0$.
+If $\delta^j R=c$ is a nonzero scalar and $j\ge1$, Leibniz's rule gives}
+{$T\in E$ で \eqref{eq:vertical} を満たす $p\ne0$ をもつものがあるとする。
+$p$ の全次数が最小のものを選ぶ。$i<n$ で $D_i\in E$ なので、最小性から $p=p(y)$ となる。
+$d=\deg p\ge2$ と仮定し $Q=A_{d-1}(T)$ とおく。\eqref{eq:pure} の証明はこの方向では
+$\delta T=M_p$ のみを使うので、$\delta^d Q=d!M_{\dd_y^{d-1}p}=aM_y+b$、$a\ne0$ である。
+$\delta^j R=c$ が非零の定数、$j\ge1$ なら、Leibniz 則により}
+\[
+ \delta^{j+d-1}[R,Q]=\binom{j+d-1}{j-1}ac .
+\]
+\bi{Indeed the term with $\delta^jR$ commutes with everything, and the only surviving term
+uses $\delta^{j-1}R$ and $\delta^d Q$. Starting with $R=L$, $j=2$, iteration contradicts
+the common exponent for $\delta$. Thus, renaming the constants, $p=ay+b$.}
+{を得る。$\delta^j R$ を含む項は定数との交換子なので消え、
+$\delta^{j-1}R$ と $\delta^d Q$ の項だけが残る。
+$R=L$、$j=2$ から始めて反復すれば $\delta$ の共通の指数に矛盾する。
+よって定数を取り直して $p=ay+b$ と書ける。}
+
+\bi{For $k\ge1$ set $B_k=\delta^k A_k(T)$ and $C_k=\delta^{k-1} A_k(T)$.
+Then $B_1=[D_y,T]+[L,M_p]$ has last coefficient $2a$. Equation \eqref{eq:delta} gives}
+{$k\ge1$ に対し $B_k=\delta^k A_k(T)$、$C_k=\delta^{k-1} A_k(T)$ とおく。
+$B_1=[D_y,T]+[L,M_p]$ の最終係数は $2a$ である。\eqref{eq:delta} から次式を得る。}
+\[
+ B_{k+1}=(k+1)[D_y,B_k],\qquad
+ C_{k+1}=[L,B_k]+k[D_y,C_k].
+\]
+\bi{In the first recurrence the omitted term is $[L,\delta B_k]$.
+It vanishes first because $\delta B_1=2a$, then because $B_k$ has last coefficient zero
+for $k\ge2$. In the second recurrence $C_1=[L,T]$.
+For $C_2$ the term $[L,B_1]$ contributes $2a\eta_y/2$ in \eqref{eq:potential},
+while $[D_y,C_1]$ contributes $(p\eta_{yy}+a\eta_y)/2$. Continuing gives}
+{第一の漸化式で省かれた項は $[L,\delta B_k]$ である。
+初めは $\delta B_1=2a$ のため消え、以後 $k\ge2$ では帰納的に $B_k$ の最終係数が零なので消える。
+第二の漸化式で $C_1=[L,T]$ である。
+$C_2$ を計算すると、\eqref{eq:potential} により $[L,B_1]$ から $2a\eta_y/2$、
+$[D_y,C_1]$ から $(p\eta_{yy}+a\eta_y)/2$ が現れる。これを続けると次式となる。}
+\begin{equation}\label{eq:tail}
+ C_{k+2}\equiv\tfrac{(k+1)!}{2}\, M_{\dd_y^k(p\eta_{yy}+3a\eta_y)}
+ \qquad(k\ge0).
+\end{equation}
+\bi{For large $k$ the left side is zero. As in \eqref{eq:scalar} the indicated derivative
+is polynomial, hence some further $y$ derivative vanishes. Thus for some integer $N\ge0$,
+$Z=\dd_y^{N+1}\eta$ satisfies on every full $y$-line}
+{大きい $k$ で左辺は零である。\eqref{eq:scalar} と同様に右辺の係数が多項式となり、
+さらに $y$ で十分多く微分すれば消える。したがってある整数 $N\ge0$ に対して $Z=\dd_y^{N+1}\eta$ は
+各 $y$ 直線の全体で次を満たす。}
+\[
+ p Z_y+(N+3)a Z=0 .
+\]
+\bi{For $a=0$ we have $Z_y=0$. For $a\ne0$ the function $p^{N+3}Z$ is constant along the line
+and vanishes at the root of $p$. Hence $Z=0$ off the root and also there by the equation.
+Together with the visible derivatives already found this proves polynomiality of $\eta$.
+Take $\theta=\eta$ in this case.}
+{$a=0$ なら $Z_y=0$。$a\ne0$ なら $p^{N+3}Z$ は直線上で一定で、$p$ の根で零になる。
+したがって根の外で $Z=0$ であり、根でも方程式から $Z=0$ である。
+可視方向の偏微分が多項式であることと合わせて $\eta$ は多項式となる。
+この場合は $\theta=\eta$ と取る。}
+
+\subsection{\bi{Removing a separate one-dimensional term}{分離した一次元の項の除去}}
+
+\bi{Now suppose every pair in \eqref{eq:vertical} with $T\in E$ has $p=0$.
+Applying this to $Y_i$ for $i<n$ and to $[L,M_{h_j}]$ gives
+$\omega_{in}=0$ and $\dd_y h_j=0$. The cyclic identity gives $\dd_y\Omega=0$.
+For each $i<n$, \eqref{eq:Yi} now yields}
+{次に、\eqref{eq:vertical} を満たす組で $T\in E$ なら常に $p=0$ とする。
+$i<n$ の $Y_i$ と $[L,M_{h_j}]$ に適用すると、$\omega_{in}=0$、$\dd_y h_j=0$ である。
+巡回恒等式から $\dd_y\Omega=0$ も従う。各 $i<n$ に対して \eqref{eq:Yi} は次を与える。}
+\[
+ [D_y,Y_i]=M_s,\qquad s=\eta_{iy}/2 .
+\]
+\bi{We show that $T=[L,Y_i]$ satisfies \eqref{eq:vertical} with $p=s$.
+This is why the test allows higher derivatives in the visible directions.
+The polynomiality of $s$ follows from that of $\eta_i$.
+Equation \eqref{eq:potential} for $Y_i$ shows that $T$ preserves polynomials, and
+$\delta T=[D_y,Y_i]=M_s$. For a test function $g$, $[Y_i,M_g]$ is multiplication
+by a polynomial. Moreover}
+{$T=[L,Y_i]$ が $p=s$ とともに \eqref{eq:vertical} を満たすことを示す。
+可視方向の高階微分を許したのはこのためである。
+$\eta_i$ が多項式なので $s$ も多項式である。$Y_i$ に \eqref{eq:potential} を適用すると
+$T$ は多項式を保ち、また $\delta T=[D_y,Y_i]=M_s$ である。
+試験に用いる $g$ に対し、$[Y_i,M_g]$ は多項式による乗算である。さらに}
+\[
+ [L,M_g]\equiv M_{g_y}D_y+\tfrac12 M_{g_{yy}},\qquad
+ [Y_i,[L,M_g]]\equiv -M_{s g_y}.
+\]
+\bi{Indeed $[Y_i,M_{g_y}]$ and $[Y_i,M_{g_{yy}}]$ are again polynomial multipliers.
+The Jacobi identity and \eqref{eq:gradient} give $[T,M_g]\equiv M_{s g_y}$ as required.
+It follows that $s=0$ for every visible $i$.}
+{となる。実際 $[Y_i,M_{g_y}]$ と $[Y_i,M_{g_{yy}}]$ も多項式による乗算である。
+Jacobi 恒等式と \eqref{eq:gradient} から目的の $[T,M_g]\equiv M_{s g_y}$ を得る。
+したがって各可視方向 $i$ で $s=0$ となる。}
+
+\bi{Integrating the visible derivatives gives $\eta=P(x')+g_0(y)$ with $P$ polynomial.
+Take $\theta=P$ and write}
+{可視方向の偏微分を積分すると、多項式 $P$ により $\eta=P(x')+g_0(y)$ と書ける。
+$\theta=P$ と取って次のように分解する。}
+\[
+ A=\tfrac12\Big(\sum_{i<n}D_i^2-M_P\Big),\qquad
+ V=\tfrac12(D_y^2-M_{g_0}),\qquad W=\tfrac12 D_y^2,\qquad
+ L=A+V,\quad L_*=A+W .
+\]
+\bi{Both $V$ and $W$ commute with $A$ and the observations.
+Consequently every Lie word containing an observation is unchanged on replacing $L$ by $L_*$,
+and is killed by $\delta$ since it uses only $A$ and the observations.
+Let $J$ denote the span of those words. The two algebras are $J+\R L$ and $J+\R L_*$.
+They are finite-dimensional since $J\subset E$. As $\delta^2 L=\delta^2 L_*=1$,
+every multiplier in either algebra belongs to $J$. This proves equality of the multiplier spaces.}
+{$V,W$ はともに $A$ および観測関数と可換である。したがって観測関数を含む反復交換子は、
+$L$ を $L_*$ に取り替えても変わらない。$A$ と観測関数だけで書けるので $\delta$ で消える。
+それらの線形包を $J$ とすると、二つの代数は $J+\R L$ と $J+\R L_*$ であり、
+$J\subset E$ だからともに有限次元である。$\delta^2 L=\delta^2 L_*=1$ なので、
+どちらの代数でも乗算元は $J$ に属する。よって両者の乗算元の空間は一致する。}
+
+\subsection{\bi{The bound on balls and the polynomial representation}{球上の評価と多項式表現}}
+
+\bi{For the original $\eta$ choose a nonzero smooth $\psi$ supported in the ball
+of radius $\varepsilon$ about zero. Applying \eqref{eq:energy} to its translates
+proves \eqref{eq:ball} for $\eta-|h|^2$, with}
+{もとの $\eta$ に対し、原点中心、半径 $\varepsilon$ の球内に台をもつ非零の滑らかな $\psi$ を選ぶ。
+その平行移動に \eqref{eq:energy} を適用すれば、$\eta-|h|^2$ は次の $c$ で \eqref{eq:ball} を満たす。}
+\[
+ c=\frac{-\int|\nabla\psi|^2-1}{\int\psi^2}.
+\]
+\bi{Otherwise integration against the translated square would violate \eqref{eq:energy}.
+If $\theta=P$ in the separated case, apply this estimate with centers $(x',0)$,
+then subtract $\max_{|y|\le\varepsilon}g_0(y)$ from $c$.
+Since $P-|h|^2$ is independent of $y$, the same offset works at every center $(x',y)$.
+This finishes the proof of Proposition~\ref{prop:reduction}.}
+{実際、ある中心でこの条件が破れれば、平行移動した $\psi$ の二乗を掛けて積分すると
+\eqref{eq:energy} に反する。分離した場合には $\theta=P$ である。中心を $(x',0)$ として評価を適用し、
+$c$ から $\max_{|y|\le\varepsilon}g_0(y)$ を引く。
+$P-|h|^2$ は $y$ に依存しないので、任意の中心 $(x',y)$ に対して同じ変位を使える。
+これで命題\ref{prop:reduction}が証明された。}\hfill$\square$
+
+\step{Degree bounds.}{次数の評価。}
+\bi{For nonnegative integer weights $w_i$ and a polynomial $P$ of weight at most $D>0$,
+write $t^w x=(t^{w_i}x_i)_i$. For $t>0$ we have}
+{非負整数の重み $w_i$ と重み付き次数が $D>0$ 以下の多項式 $P$ に対し、
+$t^w x=(t^{w_i}x_i)_i$ と書く。$t>0$ では次式が成り立つ。}
+\begin{equation}\label{eq:rescale}
+ t^D P(t^{-w}x+z)=\sum_\alpha P_\alpha\,t^{D-w\cdot\alpha}(x+t^w z)^\alpha .
+\end{equation}
+\bi{The sum runs over the monomials of $P$. The right side is continuous in $(t,z)$
+at $(0,0)$ and equals the part of weight $D$ evaluated at $x$ there.
+If $P$ satisfies \eqref{eq:ball}, this value is nonnegative.
+Indeed, a negative value would give a fixed negative upper bound for all sufficiently
+small $t>0$ and all sufficiently small offsets $z$.
+For those radii \eqref{eq:ball} supplies an offset at each center $t^{-w}x$
+with left side at least $t^D c\to0$.}
+{和は $P$ に現れる単項式について取る。右辺は $(t,z)=(0,0)$ で連続であり、
+そこでの値は重み $D$ の部分の $x$ における値である。
+$P$ が \eqref{eq:ball} を満たせばこの値は非負である。
+負なら、十分小さいすべての $t>0$ と十分小さいすべての変位 $z$ に対して、右辺はある負の定数以下になる。
+他方、その範囲の半径で \eqref{eq:ball} を用いれば、中心 $t^{-w}x$ ごとに左辺が
+$t^D c$ 以上となる変位があり、$t^D c\to0$ なので矛盾する。}
+
+\bi{If $\theta$ has weight at most three, take $D=3$ in \eqref{eq:rescale}. Since $\theta\ge B$, its part of weight three is nonnegative
+and changes sign under $x_i\mapsto(-1)^{w_i}x_i$. Thus it vanishes.
+If $h_j$ has weight $d\ge2$, apply the same argument to $\theta-h_j^2\ge B$
+with $D=2d$. Its top part is the negative square of a nonzero polynomial, which is impossible.
+Taking weights one on the selected coordinates and zero elsewhere gives the bounds
+used in Section~\ref{sec:zero} for the polynomial model.}
+{$\theta$ の重み付き次数が 3 以下なら、\eqref{eq:rescale} で $D=3$ とする。
+$\theta\ge B$ なので重み 3 の部分は非負であり、$x_i\mapsto(-1)^{w_i}x_i$ により符号を変える。
+よってこの部分は消える。ある $h_j$ の重み付き次数が $d\ge2$ なら、
+$\theta-h_j^2\ge B$ に $D=2d$ で同じ議論を適用する。
+最高次部は非零多項式の二乗に負号を付けたものであり矛盾する。
+選んだ座標の重みを 1、残りを 0 とすれば、多項式モデルで第\ref{sec:zero}節の次数評価を得る。}
+
+\step{Passing to the Weyl algebra.}{Weyl 代数への移行。}
+\bi{A polynomial differential operator is determined by its restriction to polynomials.
+For instance, to read off the coefficient of $\dd^\alpha$ at $a$, apply the operator
+to $(x-a)^\alpha/\alpha!$ and evaluate at $a$. Thus the polynomial operators have
+a faithful action on smooth functions, whose image on the generated Lie algebra is exactly
+the algebra of $L_*,M_{h_j}$. A smooth multiplier in this image is polynomial by evaluation
+on $1$. This identifies both the linear rank and the multiplier question on the two spaces.
+The formal proof then uses polynomial commutators, with \eqref{eq:ball} supplying the
+degree bounds independently of any formula for $\theta$ in terms of $F$.}
+{多項式係数の微分作用素は多項式への制限で決まる。
+実際、$\dd^\alpha$ の係数の点 $a$ での値は、$(x-a)^\alpha/\alpha!$ に作用させて $a$ で評価すれば得られる。
+よって多項式係数の作用素は滑らかな関数上に忠実に作用し、生成された Lie 代数の像は
+$L_*,M_{h_j}$ の生成する代数に一致する。像に含まれる滑らかな乗算元は $1$ に作用させれば多項式と分かる。
+したがって線形階数も乗算元の問題も両空間で一致する。以後の形式化では多項式係数の交換子を扱い、
+$F$ による $\theta$ の表示に頼ることなく \eqref{eq:ball} から必要な次数評価を得る。}

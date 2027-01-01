@@ -1,0 +1,90 @@
+\section{\bi{Dilation in the last coordinate}{最終座標の拡大縮小}}\label{sec:dilation}
+\bi{Suppose $G=0$ and $d\ne0$. By Lemma~\ref{lem:compat} the visible block of
+$\Omega$ is constant. Pick an index $v$ in $u$ with $c=d_v\ne0$ and write
+$\omega_{vn}=cz$, where $z=y+b$. Subtract the visible derivatives in \eqref{eq:Yi}
+from $Y_v$ and divide by $c$ to obtain}
+{$G=0$、$d\ne0$ とする。補題\ref{lem:compat}により $\Omega$ の可視ブロックは定数である。
+$u$ の添字 $v$ を $c=d_v\ne0$ となるように選び、$z=y+b$ を用いて $\omega_{vn}=cz$ と書く。
+\eqref{eq:Yi} の $Y_v$ から可視方向の微分作用素の項を引き、$c$ で割ると次の元を得る。}
+\begin{equation}\label{eq:dilation}
+ P=zD_n+\rho\in E,\qquad \rho=(c+\eta_v)/(2c),\qquad U=\dd_y^2\rho .
+\end{equation}
+\bi{For $i<n$, $[D_i,P]=\dd_i\rho-z\omega_{in}$ is a multiplier in $E$.
+It is independent of $y$ by Lemma~\ref{lem:support}. Differentiating twice gives
+$\dd_i U=2\dd_y\omega_{in}$, so $|\nabla_{x'}U|^2=4|d|^2$.}
+{$i<n$ では $[D_i,P]=\dd_i\rho-z\omega_{in}$ が $E$ の乗算元であり、補題\ref{lem:support}から
+$y$ に依存しない。二回微分すると $\dd_i U=2\dd_y\omega_{in}$、したがって
+$|\nabla_{x'}U|^2=4|d|^2$ である。}
+
+\begin{lemma}\label{lem:dil-brackets}
+\bi{The operator $H=(\ad_P+1)(\ad_P+2)L$ belongs to $E$ and satisfies}
+{$H=(\ad_P+1)(\ad_P+2)L$ は $E$ に属し、次の恒等式を満たす。}
+\begin{equation}\label{eq:dil-brackets}
+ [[L,z],z]=1,\qquad [H,z]=-zU,\qquad [[H,U],U]=8|d|^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+\bi{We have $[L,z]=D_n$, $[P,z]=z$ and $[P,D_n]=-D_n-\rho_y$.
+Thus $A_1=[P,L]+2L$ satisfies $[A_1,z]=-\rho_y$ by Jacobi.
+Applying Jacobi once more gives $[H,z]=[P,-\rho_y]=-zU$.
+For the last identity, $\sigma_1(P)=z\xi_n$ and \eqref{eq:poisson} give}
+{$[L,z]=D_n$、$[P,z]=z$、$[P,D_n]=-D_n-\rho_y$ である。
+Jacobi 恒等式より $A_1=[P,L]+2L$ は $[A_1,z]=-\rho_y$ を満たす。
+さらに Jacobi 恒等式を使えば $[H,z]=[P,-\rho_y]=-zU$ となる。
+最後の等式を確かめるため、 $\sigma_1(P)=z\xi_n$ と \eqref{eq:poisson} より次を得る。}
+\[
+ \sigma_2([P,L])=-\xi_n^2,\qquad
+ \sigma_2([P,[P,L]])=2\xi_n^2,\qquad \sigma_2(H)=\sum_{i<n}\xi_i^2 .
+\]
+\bi{Two brackets with $U$ now give $2|\nabla_{x'}U|^2$. Neither $z$ nor $U$
+has to be in $E$ for these calculations.}
+{$U$ と二度括弧を取ると $2|\nabla_{x'}U|^2$ が得られる。この計算で $z$ や $U$ が $E$ に属する必要はない。}
+\end{proof}
+
+\step{Leading action on divided powers.}{階乗で正規化したべきに対する主要項。}
+\bi{Put $J_m=z^m/m!$ for $m\ge0$. For an operator $B$, a nonnegative integer $j$
+and a sequence of operators $F_m$, write $B\sim_j F_m$ if for every $m\ge0$ there is
+an operator $R_m$ such that}
+{$m\ge0$ に対して $J_m=z^m/m!$ とおく。作用素 $B$、非負整数 $j$、作用素列 $F_m$ に対し、
+すべての $m\ge0$ で次式を満たす作用素 $R_m$ が存在するとき $B\sim_j F_m$ と書く。}
+\begin{equation}\label{eq:leads}
+ B J_{m+j}=J_m F_m+J_{m+1}R_m .
+\end{equation}
+\bi{Products denote composition. In each term on the right, the divided power acts last.
+If $B\sim_j F_m$ and $C\sim_k G_m$, then}
+{積は作用素の合成であり、右辺では各 $J_m$ を左に置く。
+$B\sim_j F_m$、$C\sim_k G_m$ ならば}
+\begin{equation}\label{eq:leading-bracket}
+ [B,C]\sim_{j+k} F_mG_{m+j}-G_mF_{m+k}.
+\end{equation}
+\bi{Indeed, in $BCJ_{m+j+k}$ apply \eqref{eq:leads} first to $C$ and then
+to $B$ at $m$ and $m+1$. The terms with a left factor $J_{m+2}$ can be absorbed
+into the remainder since $J_{m+2}=J_{m+1}z/(m+2)$. Subtract the reverse product.}
+{である。実際、$BCJ_{m+j+k}$ で \eqref{eq:leads} をまず $C$ に適用し、次に $B$ に対して
+$m$ と $m+1$ で適用する。左因子 $J_{m+2}$ をもつ項は $J_{m+2}=J_{m+1}z/(m+2)$
+により剰余に含められる。逆順の積を引けばよい。}
+
+\bi{The relations \eqref{eq:dil-brackets} imply $2L\sim_2 1$ and $H\sim_0 H-mU$.
+Indeed, $[L,J_{m+2}]=J_{m+1}D_n+J_m/2$ and $[H,J_m]=-mJ_mU$.}
+{\eqref{eq:dil-brackets} より $2L\sim_2 1$、$H\sim_0 H-mU$ となる。
+実際、$[L,J_{m+2}]=J_{m+1}D_n+J_m/2$、$[H,J_m]=-mJ_mU$ である。}
+
+\bi{Starting at $B_2=2L$, suppose $B_j\in E$ satisfies $B_j\sim_j 1$ for $j>0$.
+We use \eqref{eq:leading-bracket} to define $C_j$ and $B_{j+2}$, keeping $T$ fixed after the first step.}
+{$B_2=2L$ から始める。$j>0$ に対し $B_j\in E$、$B_j\sim_j 1$ とする。
+\eqref{eq:leading-bracket} から次の漸化式を得る。$T$ は初回に決めて以後固定する。}
+\begin{equation}\label{eq:dil-recurrence}
+ \begin{aligned}
+ C_j&=j^{-1}[H,B_j]\sim_j U,\\
+ T&=[H,C_2]\sim_2 [H,U]+2U^2,\\
+ B_{j+2}&=(8|d|^2)^{-1}[T,C_j]\sim_{j+2}1 .
+ \end{aligned}
+\end{equation}
+\bi{The last step uses $[[H,U],U]=8|d|^2$. Hence $E$ contains $B_j$ for every positive even $j$.
+In any finite linear relation, take the largest index $j$, apply the relation to $J_j$
+as a function and evaluate at $z=0$. By \eqref{eq:leads}, $B_j(J_j)$ equals one there
+and every earlier term vanishes. This proves linear independence, contradicting finite dimensionality.}
+{最後に $[[H,U],U]=8|d|^2$ を使った。したがって正の偶数 $j$ ごとに $B_j\in E$ が得られる。
+有限な一次関係の最大添字を $j$ とし、関数 $J_j$ にその関係を作用させて $z=0$ で評価する。
+\eqref{eq:leads} よりそこで $B_j(J_j)$ は 1 になり、より小さい添字の項はすべて零になる。
+これは一次独立性を示し、有限次元性に矛盾する。}

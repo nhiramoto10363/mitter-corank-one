@@ -1,0 +1,7 @@
+.lake/
+.venv/
+__pycache__/
+.pytest_cache/
+build/
+*.synctex.gz
+.DS_Store

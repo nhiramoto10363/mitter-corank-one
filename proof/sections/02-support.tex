@@ -1,0 +1,119 @@
+\section{\bi{From smooth multipliers to a common support}{滑らかな乗算元から共通の台へ}}\label{sec:support}
+\bi{Assume the hypotheses of Theorem~\ref{thm:main} throughout.
+A finite basis of $E$ gives a common upper bound $M$ on differential order.
+For an operator of order at most $p$, let $\sigma_p$ be the degree-$p$ part of its symbol,
+obtained by replacing each $\dd_i$ on the right by $\xi_i$. It is zero if the order is lower.
+For respective order bounds $p,q$ with $p+q\ge1$, Leibniz's rule gives}
+{以下では定理\ref{thm:main}の仮定を置く。$E$ の有限基底を取れば、全元に共通な微分階数の上限 $M$ が得られる。
+微分階数が $p$ 以下の作用素について、微分を右に並べて $\dd_i$ を $\xi_i$ に置き換え、
+$\xi$ の $p$ 次部分を $\sigma_p$ と書く。実際の階数が低ければこれは零である。
+階数の上限がそれぞれ $p,q$ で $p+q\ge1$ のとき、Leibniz 則から}
+\begin{equation}\label{eq:poisson}
+ \sigma_{p+q-1}([P,Q])=\{a,b\}
+ :=a_\xi\cdot b_x-a_x\cdot b_\xi,\qquad a=\sigma_p(P),\quad b=\sigma_q(Q).
+\end{equation}
+\bi{Indeed, terms without a derivative on a coefficient cancel, and a single such derivative
+gives the displayed expression. In particular, $\ad_L=[L,\,\cdot\,]$ raises order by at most
+one and acts on the indicated symbols by $\mathcal D=\xi\cdot\dd_x$.}
+{を得る。係数を微分しない項が相殺し、一度だけ微分した項が右辺になる。
+特に $\ad_L=[L,\,\cdot\,]$ は階数を高々 1 上げ、対応する記号には
+$\mathcal D=\xi\cdot\dd_x$ として作用する。}
+
+\begin{lemma}\label{lem:degree}
+\bi{Every multiplier in $\F$ is a polynomial of degree at most two.
+The first-order coefficients of any operator in $E$ of order at most one are polynomials.}
+{$\F$ の各元は全次数 2 以下の多項式である。$E$ に属する一階以下の作用素の一階係数も多項式である。}
+\end{lemma}
+\begin{proof}
+\bi{Take $N=M+1$. For $u\in\F$, the order-$N$ symbol of $\ad_L^N u$ gives $\mathcal D^Nu=0$.
+Taylor expansion along every line from the origin is therefore exact through degree $N-1$.
+For a first-order symbol $w(x)\cdot\xi$ the same argument gives $\mathcal D^N(w\cdot\xi)=0$.
+Expanding along a line from a fixed $a$ with direction $x-a$ yields}
+{$N=M+1$ とする。$u\in\F$ に対し $\ad_L^N u$ の $N$ 階記号から $\mathcal D^Nu=0$。
+したがって原点からの各直線に沿う Taylor 展開は $N-1$ 次で厳密に打ち切れる。
+一階記号 $w(x)\cdot\xi$ にも同じ議論で $\mathcal D^N(w\cdot\xi)=0$ を得る。
+固定した $a$ から方向 $x-a$ に展開すると、次式を得る。}
+\[
+ w(x)\cdot(x-a)
+ =\sum_{j=0}^{N-1}\frac{((x-a)\cdot\dd)^jw(a)}{j!}\cdot(x-a).
+\]
+\bi{This is polynomial in $x$. Subtract the expression with $a=e_i$ from that with $a=0$ to recover $w_i(x)$.
+Finally, direct commutation gives}
+{右辺は $x$ の多項式である。$a=0$ の式から $a=e_i$ の式を引くと $w_i(x)$ を得る。
+さらに、直接計算により次の二式が成り立つ。}
+\begin{equation}\label{eq:gradient}
+ [L,u]=\nabla u\cdot D+\tfrac12\Delta u,\qquad
+ [[L,u],v]=\nabla u\cdot\nabla v .
+\end{equation}
+\bi{Thus $u\mapsto|\nabla u|^2$ preserves $\F$. If $\deg u=d>2$, the degree becomes $2d-2>d$,
+since the squared gradient of the leading form is nonzero over $\R$.
+Iteration contradicts the common degree bound.}
+{したがって $u\mapsto|\nabla u|^2$ は $\F$ を保つ。$\deg u=d>2$ なら、
+実数上で最高次部の勾配の平方和は零でないので、次数は $2d-2>d$ になる。
+反復すると共通の次数上限に矛盾する。}
+\end{proof}
+
+\step{Coordinates.}{座標の選択。}
+\bi{Under $z=Ux+b$ with $U$ orthogonal, the transformed coefficients are $Uf(x),Ug(x),h(x)$.
+The chain rule sends $D$ to $UD$ and $\eta$ to the same scalar in the new variables.
+Conjugation identifies the two Lie algebras, preserving polynomial degree and rank of quadratic parts.
+First use $b=0$ to arrange that the homogeneous linear multipliers span exactly the coordinates
+$x'=(x_1,\ldots,x_{n-1})$. Call them visible, and put $y=x_n$.
+Then $D_i=[L,x_i]\in E$ for $i<n$ and $1=[D_1,x_1]\in E$.
+Translations now preserve linear rank, since constants can be subtracted.}
+{直交行列 $U$ による $z=Ux+b$ の下で、係数は $Uf(x),Ug(x),h(x)$ となる。
+連鎖律により $D$ は $UD$ に移り、$\eta$ はスカラーとして変換される。
+作用素の共役は両 Lie 代数を同一視し、多項式の次数と二次部の階数を保つ。
+まず $b=0$ として斉次一次乗算元の空間を $x'=(x_1,\ldots,x_{n-1})$ の成分の線形包にそろえる。
+これらを可視座標と呼び、$y=x_n$ とする。$i<n$ で $D_i=[L,x_i]\in E$、また $1=[D_1,x_1]\in E$ である。
+以後は定数を引けるので、平行移動でも線形階数は保たれる。}
+
+\begin{lemma}\label{lem:support}
+\bi{If a non-affine multiplier exists, after a visible rotation and a translation there is a nonempty set
+$S$ of coordinate indices with}
+{非アフィンな乗算元が存在すれば、可視座標の直交変換と平行移動の後、次を満たす空でない添字集合 $S$ が存在する。}
+\begin{equation}\label{eq:support}
+ p=\sum_{s\in S}x_s^2\in\F,\quad |S|=\max_{u\in\F}\rank\Hess u,\quad
+ K=\tfrac12([L,p]-|S|)=\sum_{s\in S}x_sD_s\in E .
+\end{equation}
+\bi{All quadratic parts in $\F$ use only $x_S$, with no $x_i y$ terms for $i<n$.
+If $n\notin S$, all multipliers are independent of $y$.}
+{$\F$ のすべての二次部は $x_S$ のみを含み、$i<n$ に対する $x_i y$ 項をもたない。
+さらに $n\notin S$ なら、全乗算元が $y$ に依存しない。}
+\end{lemma}
+\begin{proof}
+\bi{Write $u=x^\top Hx+b^\top x+c$, $H=H^\top$.
+For $i<n$, $\dd_i u=[D_i,u]\in\F$, so $H_{in}=0$ since $y\notin\F$.
+Choose $u$ with $\rank H$ maximal. There is a vector $a$ with $H^2a=Hb/2$,
+by diagonalizing $H$. Up to a constant $|\nabla u|^2/4=(x+a)^\top H^2(x+a)$.
+In the translated coordinates, \eqref{eq:gradient} gives $x^\top H^{2j}x$ for all $j\ge1$
+by taking the gradient product with the first form and dividing by four.
+Apply the polynomial $1-\prod_{\nu}(1-t/\nu)$ to $H^2$, using the distinct nonzero eigenvalues $\nu$.
+It has no constant term and gives the orthogonal projection onto $\operatorname{im}H$.
+Diagonalizing its visible block yields \eqref{eq:support}.}
+{$u=x^\top Hx+b^\top x+c$、$H=H^\top$ と書く。
+$i<n$ で $\dd_i u=[D_i,u]\in\F$ だから、$y\notin\F$ より $H_{in}=0$ である。
+$\rank H$ を最大にする $u$ を取る。$H$ の対角化により $H^2a=Hb/2$ を満たす $a$ が存在する。
+定数の差を除いて $|\nabla u|^2/4=(x+a)^\top H^2(x+a)$ となる。
+平行移動後、最初の二次式との勾配内積を 4 で割る操作を \eqref{eq:gradient} により繰り返すと、
+すべての $j\ge1$ について $x^\top H^{2j}x$ を得る。
+$H^2$ の相異なる非零固有値 $\nu$ について多項式 $1-\prod_{\nu}(1-t/\nu)$ を $H^2$ に適用する。
+定数項は零で、$\operatorname{im}H$ への直交射影を与える。その可視ブロックを対角化すれば \eqref{eq:support} を得る。}
+
+\bi{For any other quadratic matrix $J$, the Schur complement of the $S$ block of
+$\diag(\one_S)+tJ$ vanishes for small $t$ by maximality. With $C=S^c$ this reads}
+{他の任意の二次部の行列を $J$ とする。階数の最大性により、小さな $t$ に対して
+$\diag(\one_S)+tJ$ の $S$ ブロックに関する Schur 補行列は零になる。$C=S^c$ とおくと次の式を得る。}
+\[
+ tJ_{CC}-t^2J_{CS}(I+tJ_{SS})^{-1}J_{SC}=0 .
+\]
+\bi{Comparing the first two coefficients gives $J_{CC}=0$ and $J_{SC}^\top J_{SC}=0$.
+Finally $\ad_K$ on multipliers equals $\E_S=\sum_{s\in S}x_s\dd_s$.
+When $n\notin S$, $u-[K,u]/2$ is affine with the same $y$ coefficient as $u$, hence this coefficient vanishes.}
+{最初の二つの係数から $J_{CC}=0$、$J_{SC}^\top J_{SC}=0$ となる。
+乗算元上の $\ad_K$ は $\E_S=\sum_{s\in S}x_s\dd_s$ に等しい。
+$n\notin S$ なら、$u-[K,u]/2$ は $u$ と同じ $y$ 係数をもつアフィンな乗算元なので、その係数は零である。}
+\end{proof}
+
+\bi{We assume such a $p$ exists for the remainder of the proof and derive a contradiction.}
+{以下ではこのような $p$ が存在すると仮定して矛盾を導く。}

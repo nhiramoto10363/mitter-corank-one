@@ -1,0 +1,172 @@
+\section{\bi{Which entries can vary?}{変化し得る成分の特定}}\label{sec:split}
+\begin{prop}\label{prop:rows}
+\bi{Every entry with at least one index in $S$ is constant. The remaining entries depend only
+on $x_{S^c}$. If $n\in S$, then $\omega_{in}=0$ for all $i$.}
+{少なくとも一方の添字が $S$ に属する成分は定数である。残りの成分は $x_{S^c}$ のみに依存する。
+$n\in S$ ならばすべての $i$ で $\omega_{in}=0$ である。}
+\end{prop}
+\begin{proof}
+\bi{Put $R_j=\sum_{s\in S}x_s\omega_{sj}$ and let $q_j$ be its quadratic part.
+For $j<n$, $R_j=[D_j,K]-\one_{j\in S}D_j\in\F$. By Lemma~\ref{lem:support},
+$q_j$ depends only on $x_S$ and $q_j=[K,R_j]-R_j\in\F$.
+The first-order terms in $[K,[L,q_j]]$ cancel because
+$[K,D_s]=-D_s-R_s$ and $\E_S\dd_s q_j=\dd_s q_j$ for $s\in S$.
+Thus $-\sum_{s\in S}R_s\dd_s q_j\in\F$. Its cubic part must vanish, so}
+{$R_j=\sum_{s\in S}x_s\omega_{sj}$ とおき、二次部を $q_j$ とする。
+$j<n$ では $R_j=[D_j,K]-\one_{j\in S}D_j\in\F$ である。補題\ref{lem:support}から
+$q_j$ は $x_S$ のみに依存し、$q_j=[K,R_j]-R_j\in\F$ となる。
+$s\in S$ で $[K,D_s]=-D_s-R_s$、$\E_S\dd_s q_j=\dd_s q_j$ なので、
+$[K,[L,q_j]]$ の一階項が相殺する。よって $-\sum_{s\in S}R_s\dd_s q_j\in\F$。
+三次部が零であることから次式を得る。}
+\begin{equation}\label{eq:cubic}
+ \sum_{s\in S}q_s\dd_s q_j=0\qquad (j<n).
+\end{equation}
+
+\step{Indices in the support.}{台の中の添字。}
+\bi{If $n\notin S$, apply $\sum_{s\in S}q_s\dd_s$ to $\sum_{j\in S}x_jq_j=0$
+(the latter by skew symmetry). By \eqref{eq:cubic} this gives $\sum_{s\in S}q_s^2=0$.}
+{$n\notin S$ なら、反対称性から従う $\sum_{j\in S}x_jq_j=0$ に $\sum_{s\in S}q_s\dd_s$ を作用させる。
+\eqref{eq:cubic} により $\sum_{s\in S}q_s^2=0$ を得る。}
+
+\bi{If $n\in S$, write $J=S\setminus\{n\}$. For $j<n$ the linear part of $\omega_{nj}$
+is $\mu_j y$, since $q_j$ has no mixed $x_i y$ terms and the visible block of $\Omega$ is independent of $y$.
+Thus $q_j=u_j(x_J)+\mu_jy^2$ for $j\in J$ and $q_n=-y\sum_{s\in J}\mu_s x_s$.
+Setting $y=0$ in \eqref{eq:cubic} gives the preceding sum-of-squares argument for $u_j$ on $J$.
+Once $u_j=0$, the coefficient of $x_j y^2$ in \eqref{eq:cubic} is $-2\mu_j^2$ for $j\in J$.
+This also covers $J=\varnothing$, when $q_n=0$ directly. Hence $q_s=0$ for all $s\in S$.}
+{$n\in S$ なら $J=S\setminus\{n\}$ とおく。$j<n$ で $q_j$ が混合項 $x_i y$ をもたず、$\Omega$ の可視ブロックが $y$ に依存しないので、
+$\omega_{nj}$ の一次部は $\mu_j y$ である。よって $j\in J$ で $q_j=u_j(x_J)+\mu_jy^2$、
+$q_n=-y\sum_{s\in J}\mu_s x_s$ と書ける。
+\eqref{eq:cubic} に $y=0$ を代入し、先ほどの平方和の議論を $J$ 上で適用すると $u_j=0$ となる。
+すると $j\in J$ に対して \eqref{eq:cubic} の $x_j y^2$ の係数は $-2\mu_j^2$ である。
+$J=\varnothing$ なら直接 $q_n=0$ となる。以上からすべての $s\in S$ で $q_s=0$ である。}
+
+\step{Indices outside the support.}{台の外の添字。}
+\bi{Set $K_1=[L,K]$ and $P=[K_1,K]-2K_1$. Modulo multiplication operators,}
+{$K_1=[L,K]$、$P=[K_1,K]-2K_1$ とする。乗算作用素を法として、次の二式が成り立つ。}
+\begin{align*}
+ K_1&\equiv\sum_{s\in S}D_s^2+\sum_j R_jD_j,\\
+ P&\equiv-\sum_j(\E_S+2-3\one_{j\in S})R_jD_j
+ =\sum_{j\notin S}F_jD_j,\qquad F_j=-(\E_S+2)R_j .
+\end{align*}
+\bi{Indeed $[D_s^2,K]\equiv2D_s^2+2R_sD_s$ for $s\in S$ and
+$[R_jD_j,K]\equiv(\one_{j\in S}R_j-\E_SR_j)D_j$.
+For $s\in S$, $R_s$ is linear in $x_S$. Put $H_j=\Hess F_j$ for $j\notin S$.
+For visible $j$ this matrix is supported on $S\times S$.
+By \eqref{eq:poisson}, the position gradient of $\sigma_2([L,P])$ is
+$\sum_{j\notin S}\xi_j H_j\xi$. Right brackets with $[L,P]$ starting at $L$
+therefore have symbols of orders $2+a$ given by $T^a(|\xi|^2/2)$, with}
+{実際、$s\in S$ では $[D_s^2,K]\equiv2D_s^2+2R_sD_s$、また
+$[R_jD_j,K]\equiv(\one_{j\in S}R_j-\E_SR_j)D_j$ であり、$R_s$ は $x_S$ の一次式である。
+$j\notin S$ で $H_j=\Hess F_j$ とおく。可視な $j$ ならこの行列の台は $S\times S$ に含まれる。
+\eqref{eq:poisson} から $\sigma_2([L,P])$ の位置勾配は $\sum_{j\notin S}\xi_j H_j\xi$ となる。
+よって $L$ に右から $[L,P]$ との括弧を $a$ 回取ったときの $2+a$ 階記号は
+$T^a(|\xi|^2/2)$ である。ここで $T$ は次で定める。}
+\[
+ T=\left(\sum_{j\notin S}\xi_j H_j\xi\right)\cdot\dd_\xi .
+\]
+\bi{For a visible $j\notin S$, fix $\xi_{S^c}=e_j$ in the complement.
+This subspace is invariant, even if $n\notin S$, since then $\xi_n=0$ there.
+On it $T=(H_j\xi_S)\cdot\dd_{\xi_S}$ in block notation.
+A nonzero eigenvalue would give nonvanishing iterates on its eigenline, contrary to the order bound.
+So $H_j=0$ for every visible $j\notin S$. The visible first-order coefficients of $P$
+are now affine. Lemma~\ref{lem:tail} handles the last coefficient.
+Since $\E_S+2$ has positive eigenvalues on all monomials, every $q_j$ vanishes.}
+{可視な $j\notin S$ を固定し、補空間で $\xi_{S^c}=e_j$ とする。
+$n\notin S$ の場合もそこで $\xi_n=0$ なので、この部分空間は不変である。
+ブロック表示で $T=(H_j\xi_S)\cdot\dd_{\xi_S}$ に帰着する。
+非零固有値があれば対応する固有直線上で反復が消えず、微分階数の上限に反する。
+よって可視な $j\notin S$ で $H_j=0$ である。これで $P$ の可視方向の一階係数がアフィンになり、
+最終方向には補題\ref{lem:tail}を適用できる。
+$\E_S+2$ の各単項式上の固有値は正なので、すべての $q_j$ が零になる。}
+
+\step{Recovering the rows.}{行成分への帰着。}
+\bi{For $s\in S$, $t\notin S$, the coefficient of $x_sx_t$ in $q_j$ gives
+$\dd_t\omega_{sj}=0$. For $s,t\in S$ we get $\dd_t\omega_{sj}=-\dd_s\omega_{tj}$.
+If $j\in S$, the tensor is alternating in all three indices, so its cyclic sum is three times itself.
+If $j\notin S$, cyclicity and $\dd_j\omega_{st}=0$ give the opposite symmetry.
+Thus the rows in $S$ are constant. Cyclicity now gives $\dd_s\omega_{ij}=0$ for $s\in S$.
+If $n\in S$, subtracting visible linear terms from $R_j\in\F$ for $j<n$
+leaves $\omega_{nj}y$, forcing $\omega_{nj}=0$.}
+{$s\in S$、$t\notin S$ のとき $q_j$ の $x_sx_t$ の係数から $\dd_t\omega_{sj}=0$ を得る。
+$s,t\in S$ では $\dd_t\omega_{sj}=-\dd_s\omega_{tj}$ となる。
+$j\in S$ なら三添字について交代的なので、巡回和は自身の 3 倍である。
+$j\notin S$ なら巡回恒等式と $\dd_j\omega_{st}=0$ が逆の対称性を与える。
+よって $S$ に属する行は定数である。さらに巡回恒等式から $s\in S$ で $\dd_s\omega_{ij}=0$。
+$n\in S$ なら $j<n$ に対し $R_j\in\F$ から可視一次項を引いて $\omega_{nj}y$ が残るので $\omega_{nj}=0$ である。}
+\end{proof}
+
+\subsection{\bi{Compatibility in the visible complement}{可視補空間の適合条件}}
+\bi{Let $u$ list the visible coordinates outside $S$ and put $m=\dim u$.
+Write the visible complement block as $\Omega_{uu}(0)+A(u)$, with $A$ linear and skew.
+If $n\notin S$, the last column in this block has the form}
+{$S$ の外の可視座標を $u$ とし、その次元を $m$ とする。
+可視補ブロックを $\Omega_{uu}(0)+A(u)$ と書く。$A$ は一次斉次で反対称である。
+$n\notin S$ なら、このブロックに対応する最終列は次の形をもつ。}
+\begin{equation}\label{eq:tailform}
+ \Omega_{uy}=\Omega_{uy}(0)+B,\qquad B=Gu+dy,\qquad G=G^\top .
+\end{equation}
+\bi{Symmetry follows from cyclicity and $\dd_y\Omega_{uu}=0$. If $n\in S$, set $G=d=0$.}
+{$G$ の対称性は巡回恒等式と $\dd_y\Omega_{uu}=0$ による。$n\in S$ のときは $G=d=0$ と定める。}
+
+\begin{lemma}\label{lem:compat}
+\bi{If $G=0$ then $A=0$. More generally, $A=0$ whenever $AA^\top$ is a Hessian in $u$.}
+{$G=0$ なら $A=0$ である。また、$AA^\top$ が $u$ に関する Hessian であれば $A=0$ である。}
+\end{lemma}
+\begin{proof}
+\bi{For indices $i,j$ of $u$, \eqref{eq:Yi} gives}
+{$u$ の添字 $i,j$ について \eqref{eq:Yi} から次の式を得る。}
+\begin{equation}\label{eq:double}
+ [D_i,Y_j]=\sum_\ell(\dd_i\omega_{j\ell})D_\ell+
+ \eta_{ij}/2-\sum_\ell\omega_{i\ell}\omega_{j\ell}.
+\end{equation}
+\bi{If $G=0$, the derivative terms are constant multiples of visible $D_\ell$ and can be subtracted.
+The multiplier left over has zero $u$-Hessian by Lemma~\ref{lem:support}.
+Taking two $u$ derivatives kills every part of the curvature product except $AA^\top$.
+Thus $\dd_a\dd_b M_{ij}$ for $M=AA^\top$ equals $\dd_a\dd_b\dd_i\dd_j\eta/2$.
+The four indices are symmetric, as they are for any Hessian $M$. In particular, in every orthonormal basis,}
+{$G=0$ なら微分項は可視 $D_\ell$ の定数係数結合なので引くことができる。
+残る乗算元の $u$ に関する Hessian は補題\ref{lem:support}により零である。
+曲率の積を $u$ で二回微分すると $AA^\top$ 以外の寄与は消える。
+よって $M=AA^\top$ について $\dd_a\dd_b M_{ij}=\dd_a\dd_b\dd_i\dd_j\eta/2$ である。
+一般の Hessian と同様に四添字について対称だから、任意の正規直交基底で次式が成り立つ。}
+\[
+ \dd_j^2 M_{ii}+\dd_i^2 M_{jj}-2\dd_i\dd_j M_{ij}=0 .
+\]
+\bi{Put $T_{i\ell,j}=\dd_j A_{i\ell}$ and $b_\ell=\sum_jT_{j\ell,j}$.
+Expanding the products and summing in $j$ gives, in any orthonormal basis,}
+{$T_{i\ell,j}=\dd_j A_{i\ell}$、$b_\ell=\sum_jT_{j\ell,j}$ とおく。
+積を展開して $j$ で和を取ると、どの正規直交基底でも次式を得る。}
+\begin{equation}\label{eq:squares}
+ 2\sum_\ell T_{i\ell,i} b_\ell=
+ \sum_{j,\ell}\left(T_{i\ell,j}^2+T_{j\ell,i}^2+(T_{i\ell,j}-T_{j\ell,i})^2\right).
+\end{equation}
+\bi{The vector $b$ is a metric contraction. If it is nonzero, choose the first axis along $b$.
+The left side for $i=1$ is zero by skew symmetry. Thus $T_{1\ell,j}=0$ for all $\ell,j$,
+which gives $b_1=-\sum_j T_{1j,j}=0$, a contradiction.
+Now $b=0$ and \eqref{eq:squares} gives $T=0$ for all indices.}
+{$b$ は計量による縮約で得られるベクトルである。非零なら第 1 軸を $b$ の向きに取る。
+$i=1$ の左辺は反対称性により零である。よってすべての $\ell,j$ で $T_{1\ell,j}=0$ となり、
+$b_1=-\sum_j T_{1j,j}=0$ という矛盾を得る。したがって $b=0$ であり、\eqref{eq:squares} から $T=0$ が従う。}
+\end{proof}
+
+\par\begin{samepage}
+\step{Exhaustive split.}{場合分けの全体像。}
+\bi{If $G=d=0$, $\Omega$ is constant. The table includes $m=0$, when $G,d$ are empty,
+and $m=1$, when $A=0$ automatically.}
+{$G=d=0$ なら $\Omega$ は定数である。次の表は $G,d$ が空の $m=0$ と、反対称性から $A=0$ となる $m=1$ も含む。}
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\bi{Condition}{条件}&\bi{Method}{方法}&\bi{Section}{節}\\
+\midrule
+$G=d=0,\ \Omega_{\cdot n}=0$ & \bi{Lie closure}{Lie 括弧による閉包} & \ref{sec:zero}\\
+$G=0,\ d\ne0$ & \bi{Dilation in $y$}{$y$ 方向の拡大縮小} & \ref{sec:dilation}\\
+$G\ne0$ & \bi{Corrected derivative}{補正した微分作用素} & \ref{sec:correct}--\ref{sec:weight}\\
+$G=d=0,\ \Omega_{\cdot n}\ne0$ & \bi{Same corrected derivative}{同じ補正微分作用素} & \ref{sec:correct}--\ref{sec:weight}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{samepage}
+\bi{Only the first row can occur when $n\in S$, by Proposition~\ref{prop:rows}.}
+{命題\ref{prop:rows}より $n\in S$ のときは第 1 行だけが該当する。}

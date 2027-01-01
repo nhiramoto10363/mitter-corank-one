@@ -1,0 +1,151 @@
+\section{\bi{A corrected derivative and the Jacobi identity}{補正微分作用素と Jacobi 恒等式}}\label{sec:correct}
+\bi{In the last two rows of the table, $n\notin S$. We first produce}
+{表の残る 2 行では $n\notin S$ である。まず次の形の元を作る。}
+\begin{equation}\label{eq:W}
+ W=D_n+\varphi\in E .
+\end{equation}
+\bi{Here $\varphi$ is a smooth scalar function. If $G\ne0$, take a nonzero $G_{ji}$ in \eqref{eq:double}, subtract the visible $D_\ell$ terms
+and divide by $G_{ji}$. For constant $\Omega$ with $\omega_{jn}\ne0$, use $Y_j$
+in \eqref{eq:Yi} the same way, dividing by $\omega_{jn}$.}
+{$\varphi$ は滑らかなスカラー関数である。
+$G\ne0$ なら \eqref{eq:double} で $G_{ji}\ne0$ を選び、可視方向の $D_\ell$ の項を引いて
+$G_{ji}$ で割る。$\Omega$ が定数で $\omega_{jn}\ne0$ なら \eqref{eq:Yi} の $Y_j$ から同様に引き、$\omega_{jn}$ で割る。}
+
+\begin{lemma}\label{lem:correction}
+\bi{The correction in \eqref{eq:W} can be chosen polynomial of degree at most two,
+independent of $x_S$. For $i<n$ the functions}
+{\eqref{eq:W} の補正項を $x_S$ に依存しない 2 次以下の多項式に選べる。このとき $i<n$ に対し}
+\[
+ F_i=[D_i,W]=\dd_i \varphi-\omega_{in}
+\]
+\bi{are constant on the support indices and affine in $u$ on the other indices.
+Let $\Phi u$ be the linear part of $(F_i)_{i\ \mathrm{in}\ u}$ and let $q$ be the quadratic part of $\varphi$. Then}
+{は台の添字では定数、他の添字では $u$ のアフィン関数である。
+$u$ に対応する各 $F_i$ の一次部をまとめて $\Phi u$ とおくと、$\varphi$ の二次部 $q$ は次の形をもつ。}
+\begin{equation}\label{eq:q}
+ \Phi=\Phi^\top,\qquad
+ q=\tfrac12 u^\top(G+\Phi)u+y\,d^\top u+\tfrac e2 y^2,\qquad e=\dd_y^2 \varphi .
+\end{equation}
+\end{lemma}
+\begin{proof}
+\bi{The $F_i$ belong to $\F$, hence are independent of $y$.
+They satisfy $\dd_i F_j=\dd_j F_i$ for visible indices by cyclicity.
+Put $J_0=[K,W]=\sum_{s\in S}x_sF_s\in\F$.
+If $Q_s$ is the quadratic part of $F_s$, the cubic part $\sum_s x_sQ_s$ vanishes.
+Its $x_t$ derivative for $t\in S$ is $3Q_t$ by symmetry and Euler's identity.
+Also $J_0$ has no terms $x_su_i$, so $F_s$ is affine in $x_S$ alone.
+Symmetry then makes every $F_i$ with $i$ in $u$ independent of $x_S$ and thus affine in $u$.}
+{$F_i\in\F$ なので $y$ に依存しない。巡回恒等式より可視添字で $\dd_i F_j=\dd_j F_i$ を満たす。
+$J_0=[K,W]=\sum_{s\in S}x_sF_s\in\F$ とおく。$F_s$ の二次部を $Q_s$ とすると三次部 $\sum_s x_sQ_s$ は零である。
+$t\in S$ に対し、その $x_t$ 微分は対称性と Euler の恒等式から $3Q_t$ に等しい。
+また $J_0$ に $x_su_i$ 項はないので、$F_s$ は $x_S$ だけのアフィン関数である。
+対称性から $u$ 方向の $F_i$ は $x_S$ に依存せず、したがって $u$ のアフィン関数となる。}
+
+\bi{The quadratic primitive of the linear parts of $F_s$ is $([K,J_0]-J_0)/2\in\F$.
+Subtract it from $W$. The derivatives $\dd_s \varphi=F_s+\omega_{sn}$ are now constant,
+so subtract a visible linear multiplier as well to make them zero.
+For this choice,}
+{$F_s$ の一次部を勾配とする二次式は $([K,J_0]-J_0)/2\in\F$ である。
+これを $W$ から引くと $\dd_s \varphi=F_s+\omega_{sn}$ は定数になる。
+さらに可視一次乗算元を引いてこれを零にする。このとき次式が成り立つ。}
+\begin{equation}\label{eq:T}
+ T=[L,W]=\sum_{i<n}F_iD_i+(\dd_y \varphi)D_n+
+ \tfrac12\left(\eta_y+\sum_{i<n}\dd_i F_i+\dd_y^2 \varphi\right).
+\end{equation}
+\bi{Lemma~\ref{lem:tail} applied to $T$ makes $\dd_y \varphi$ affine. All visible derivatives
+are already affine. Integrating and using \eqref{eq:tailform} gives \eqref{eq:q}.}
+{$T$ に補題\ref{lem:tail}を適用すれば $\dd_y \varphi$ もアフィンである。
+可視方向の微分はすでにアフィンなので、積分して \eqref{eq:tailform} を用いると \eqref{eq:q} を得る。}
+\end{proof}
+
+\begin{lemma}\label{lem:jacobi}
+\bi{Under \eqref{eq:W}--\eqref{eq:T} we have $\Phi=0$, $d=0$ and $e=0$.}
+{\eqref{eq:W}--\eqref{eq:T} の下で $\Phi=0$、$d=0$、$e=0$ である。}
+\end{lemma}
+\begin{proof}
+\step{The third commutator.}{三重交換子。}
+\bi{Set $Q=[L,T]$, $P=[L,Q]$ and $Z=\xi_n$. Write $\sigma_1(T)=w\cdot\xi$.
+With differentiation in the first index, its constant Jacobian is}
+{$Q=[L,T]$、$P=[L,Q]$、$Z=\xi_n$ とし、$\sigma_1(T)=w\cdot\xi$ と書く。
+微分の添字を第 1 添字とする規約で、定数行列 $J$ を次で定める。}
+\begin{equation}\label{eq:jacobian}
+ J_{ij}=\dd_iw_j,\qquad
+ J=\begin{pmatrix}0&0&0\\0&\Phi&d\\0&0&e\end{pmatrix}
+ \quad\bi{\text{in the order }}{\text{座標の順序は }}(x_S,u,y).
+\end{equation}
+\bi{Put $R=J\xi$. By \eqref{eq:poisson}, $Q$ has order at most two with
+$\sigma_2(Q)=\xi^\top J\xi$. This is independent of position, so $\sigma_3(P)=0$
+and $P$ too has order at most two. Moreover $[W,T]=eW+\rho$ for some $\rho\in\F$,
+since the first symbols agree. Jacobi's identity twice yields}
+{$R=J\xi$ とおく。\eqref{eq:poisson} より $Q$ は二階以下で $\sigma_2(Q)=\xi^\top J\xi$ である。
+これは位置に依存しないので $\sigma_3(P)=0$、よって $P$ も二階以下となる。
+一階記号を比較すると、ある $\rho\in\F$ に対して $[W,T]=eW+\rho$ と書ける。
+Jacobi 恒等式を二度用いると次式を得る。}
+\[
+ [W,Q]=eT+[L,\rho],\qquad
+ [W,P]=[Q,T]+eQ+[L,[L,\rho]] .
+\]
+\bi{For the first equality, the term $[[W,L],T]=[-T,T]$ vanishes.
+For the second, the corresponding term $[-T,Q]$ equals $[Q,T]$.
+At order two, $W$ differentiates the coefficients of $P$ in $y$. We obtain}
+{第一式では $[[W,L],T]=[-T,T]$ が零であり、第二式では対応する項が $[-T,Q]=[Q,T]$ となる。
+二階記号に移ると $W$ との交換子は $P$ の係数を $y$ で微分するので、次の二次形式を得る。}
+\begin{equation}\label{eq:jacobi}
+ H:=\dd_y\sigma_2(P)
+ =R\cdot(J+J^\top)\xi+e\,\xi^\top J\xi+\xi^\top(\Hess\rho)\xi .
+\end{equation}
+\bi{Indeed $\nabla_x\sigma_1(T)=R$, and $\sigma_2([L,[L,\rho]])=(\xi\cdot\dd_x)^2\rho$.
+The coefficients of $H$ are constant by Lemma~\ref{lem:degree}.}
+{実際、$\nabla_x\sigma_1(T)=R$ であり、$\sigma_2([L,[L,\rho]])=(\xi\cdot\dd_x)^2\rho$ である。
+補題\ref{lem:degree}より $H$ の係数は定数である。}
+
+\step{Divisibility and termination.}{整除性と反復の停止。}
+\bi{For $i,j<n$, $[[P,x_i],x_j]$ is the multiplier
+$\dd_{\xi_j}\dd_{\xi_i}\sigma_2(P)$ in $E$. It is independent of $y$ by Lemma~\ref{lem:support}.
+Thus $H$ has no purely visible terms, and $H=Z\ell_1(\xi)$ for a real linear form $\ell_1$.}
+{$i,j<n$ では $[[P,x_i],x_j]$ は $\dd_{\xi_j}\dd_{\xi_i}\sigma_2(P)$ を掛ける $E$ の元なので、
+補題\ref{lem:support}から $y$ に依存しない。したがって $H$ には可視運動量だけからなる項がなく、
+実一次形式 $\ell_1$ を用いて $H=Z\ell_1(\xi)$ と書ける。}
+
+\bi{Let $\delta a=\{a,\sigma_2(P)\}$. Every $\xi_i$ is the first symbol of an element
+of $E$, using $D_i$ for $i<n$ and $W$ for $i=n$. Repeating the bracket $A\mapsto[A,P]$
+$j$ times gives $\delta^j\xi_i$ at order $1+j$. The order bound on $E$ therefore
+implies $\delta^j\xi_i=0$ for all sufficiently large $j$. Since $\ell_1$ is a linear
+combination of the momenta with constant coefficients, the same holds for $\ell_1$.
+On the other hand $\delta Z=H=Z\ell_1$.}
+{$\delta a=\{a,\sigma_2(P)\}$ と定める。$i<n$ では $D_i$、$i=n$ では $W$ を使えば、
+各 $\xi_i$ は $E$ の元の一階記号である。括弧 $A\mapsto[A,P]$ を $j$ 回繰り返すと、
+$1+j$ 階記号は $\delta^j\xi_i$ となる。$E$ の微分階数の上限により、大きな $j$ では $\delta^j\xi_i=0$ であり、
+$\ell_1$ は運動量の定数係数線形結合なので同じことが成り立つ。一方、$\delta Z=H=Z\ell_1$ である。}
+
+\bi{To see the consequence even for smooth coefficients, fix any phase point and evaluate there.
+The two polynomials in $t$}
+{滑らかな係数の場合にも通用するよう、相空間の任意の一点を固定してそこで評価する。
+$t$ の二つの多項式}
+\[
+ F(t)=\sum_{j\ge0}\frac{t^j}{j!}\delta^j Z,\qquad
+ B_1(t)=\sum_{j\ge0}\frac{t^j}{j!}\delta^j\ell_1
+\]
+\bi{satisfy $F'=FB_1$. Indeed, at the chosen point the coefficients agree since}
+{は $F'=FB_1$ を満たす。実際、反復 Leibniz 則により次式が成り立つため、選んだ点で各係数が一致する。}
+\[
+ \delta^{j+1}Z=\delta^j(Z\ell_1)
+  =\sum_{i=0}^j\binom ji(\delta^i Z)(\delta^{j-i}\ell_1).
+\]
+\bi{If $F'\ne0$, its degree is strictly smaller than that of $F$, which is impossible
+for a nonzero multiple of $F$ in $\R[t]$. Thus $H=F'(0)=0$ at every point.
+Pointwise evaluation avoids any cancellation in the ring of smooth functions.}
+{$F'\ne0$ なら $F'$ の次数は $F$ より小さいが、$\R[t]$ で $F$ の非零な倍数が
+この性質をもつことはない。よって各点で $H=F'(0)=0$ である。
+各点で評価したので、滑らかな関数の環での消去律は必要ない。}
+
+\step{The diagonal coefficients.}{対角係数。}
+\bi{By Lemma~\ref{lem:support}, $\Hess\rho$ is supported on $S\times S$.
+Substituting the last unit vector into \eqref{eq:jacobi} gives $|d|^2+3e^2=0$.
+Now $J$ is symmetric. Substitution of any unit vector $v$ in the $u$ block gives
+$2|\Phi v|^2=0$, as claimed.}
+{補題\ref{lem:support}より $\Hess\rho$ の台は $S\times S$ に含まれる。
+\eqref{eq:jacobi} に最終方向の単位ベクトルを代入すると $|d|^2+3e^2=0$ となる。
+これで $J$ は対称になる。$u$ ブロックの任意の単位ベクトル $v$ を代入すれば
+$2|\Phi v|^2=0$ を得る。}
+\end{proof}

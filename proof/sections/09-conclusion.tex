@@ -1,0 +1,74 @@
+\section{\bi{Conclusion and boundary dimensions}{結論と境界次元}}\label{sec:end}
+\begin{proof}[\bi{Completion of the proof of Theorem~\ref{thm:main}}{定理\ref{thm:main}の証明の完結}]
+\bi{A non-affine multiplier would give the nonempty support $S$ of Lemma~\ref{lem:support}.
+Proposition~\ref{prop:rows} and Lemma~\ref{lem:compat} reduce all possibilities to the four rows
+in Section~\ref{sec:split}. Sections~\ref{sec:zero} and~\ref{sec:dilation} exclude the first two.
+In both remaining rows the corrected derivative exists, so Sections~\ref{sec:correct}
+and~\ref{sec:weight} give a contradiction. Therefore every multiplier is affine,
+including each generator $h_j$. Inverting the affine coordinate changes preserves the conclusion.}
+{非アフィンな乗算元が存在すれば、補題\ref{lem:support}から空でない台 $S$ が得られる。
+命題\ref{prop:rows}と補題\ref{lem:compat}により、すべての場合が第\ref{sec:split}節の表の 4 行に帰着する。
+第\ref{sec:zero}節と第\ref{sec:dilation}節で初めの 2 行を排除した。
+残る 2 行ではいずれも補正微分作用素が存在するため、第\ref{sec:correct}節と第\ref{sec:weight}節から矛盾を得る。
+したがって生成元 $h_j$ を含む全乗算元がアフィンである。アフィン座標変換を戻してもこの結論は保たれる。}
+\end{proof}
+
+\bi{For comparison with a classification by rank pairs, let
+$k_1=|S\cap\{1,\ldots,n-1\}|$ and $k_2=\one_{n\in S}$. There are $2n-1$ possible
+nonzero pairs before the exclusions. When $k_2=1$ only Section~\ref{sec:zero} is needed
+after the split. For $k_2=0$, $m=n-1-k_1$. If $m=0$ then only a constant last column is possible.
+For $n=2$ these are all the cases. For $n=3$ the additional pair $(1,0)$ has $m=1$,
+$A=0$ and scalar $G,d$. Neither the dilation argument nor the corrected derivative requires $m\ge2$.}
+{階数対による分類と比較するため、$k_1=|S\cap\{1,\ldots,n-1\}|$、$k_2=\one_{n\in S}$ とおく。
+排除前の非零の階数対は $2n-1$ 組である。$k_2=1$ なら分割後は第\ref{sec:zero}節のみで足りる。
+$k_2=0$ なら $m=n-1-k_1$ であり、$m=0$ では最終列は定数に限られる。
+$n=2$ は以上で尽くされる。$n=3$ で加わる $(1,0)$ は $m=1$ で、
+$A=0$、$G,d$ はスカラーである。拡大縮小の議論にも補正微分作用素の議論にも $m\ge2$ は必要ない。}
+
+
+\subsection{\bi{A smooth example with a separate last coordinate}{最終座標が分離する滑らかな例}}\label{sub:example}
+\bi{Take any smooth function $b$ on $\R$ and set}
+{任意の滑らかな関数 $b\colon\R\to\R$ を取り、次のようにおく。}
+\[
+ f(x',y)=b(y)e_n,\qquad h_i(x',y)=x_i\quad(1\le i<n).
+\]
+\bi{The generator splits into commuting operators in $x'$ and in $y$. Explicitly,}
+{生成作用素は $x'$ に関する作用素と $y$ に関する可換な作用素に分離する。具体的には}
+\[
+ L=\tfrac12\sum_{i<n}(\dd_i^2-x_i^2)
+   +\tfrac12\left((\dd_y-b)^2-b'-b^2\right).
+\]
+\bi{Since $[L,x_i]=\dd_i$, $[L,\dd_i]=x_i$ and $[\dd_i,x_j]=\delta_{ij}$ for $i,j<n$,
+we obtain exactly}
+{となる。$i,j<n$ で $[L,x_i]=\dd_i$、$[L,\dd_i]=x_i$、$[\dd_i,x_j]=\delta_{ij}$ であるから、
+生成される代数はちょうど次の空間である。}
+\[
+ E=\Span_\R\{L,1,x_i,\dd_i:1\le i<n\}.
+\]
+\bi{Comparing successively the terms of orders two, one and zero shows
+$\dim E=2n$ and $\F=\Span_\R\{1,x_1,\ldots,x_{n-1}\}$. Thus $r=n-1$.
+In particular, $b(y)=\sin y$ gives a finite-dimensional example with
+$\eta=|x'|^2+\cos y+\sin^2y$ nonpolynomial.
+Changing the drift alone, as in Appendix~\ref{sec:reduction}, leaves this potential fixed.
+Separating the last coordinate allows us to remove the nonpolynomial term.}
+{二階、一階、零階の項を順に比較して $\dim E=2n$、
+$\F=\Span_\R\{1,x_1,\ldots,x_{n-1}\}$ を得る。したがって $r=n-1$ である。
+特に $b(y)=\sin y$ とすれば、有限次元であっても $\eta=|x'|^2+\cos y+\sin^2y$ は多項式にならない。
+付録\ref{sec:reduction}のようにドリフトだけを変換すると、このポテンシャルはそのまま残る。
+最終座標が分離することを使えば、多項式でない項を除去できる。}
+
+\step{Formalization.}{形式化。}
+\bi{The theorem \texttt{strongMitterCorankOne} in the Lean namespace \texttt{MitterLean}
+has the smooth hypotheses of Theorem~\ref{thm:main}.
+Its corollary \texttt{affineSmoothObservations} applies to each $h_j$, and
+\texttt{smoothMultiplierDimension} gives $\dim\F=n$.
+The formal proof passes to a polynomial operator before choosing the quadratic support.
+Appendix~\ref{sec:reduction} proves this reduction and explains the role of the global
+estimate in Lemma~\ref{lem:energy}. The formal statement begins at \eqref{eq:dmz}
+and concerns the generated Lie algebra.}
+{Lean の名前空間 \texttt{MitterLean} の主定理 \texttt{strongMitterCorankOne} は
+定理\ref{thm:main}と同じ滑らかな係数を扱う。各 $h_j$ に適用した系は \texttt{affineSmoothObservations} であり、
+\texttt{smoothMultiplierDimension} は $\dim\F=n$ を与える。
+形式化では二次部の台を選ぶ前に、多項式係数の作用素に帰着する。
+付録\ref{sec:reduction}でこの帰着を証明し、補題\ref{lem:energy}の大域的評価が果たす役割を説明する。
+形式化の出発点は \eqref{eq:dmz} であり、対象はそれが生成する Lie 代数である。}

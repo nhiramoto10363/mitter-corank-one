@@ -1,0 +1,8 @@
+MitterLean.strongMitterCorankOne {n m : ℕ} (hn : 2 ≤ n) (f : Fin n → MitterLean.SmoothModel.Smooth (Fin n))
+  (h : Fin m → MitterLean.SmoothModel.Smooth (Fin n)) (hf : Module.Finite ℝ ↥(MitterLean.smoothEstimationAlgebra f h))
+  (hr : Module.finrank ℝ ↥(MitterLean.smoothLinearSpace (MitterLean.smoothEstimationAlgebra f h)) = n - 1)
+  (u : MitterLean.SmoothModel.Smooth (Fin n)) (hu : MitterLean.M ℝ u ∈ MitterLean.smoothEstimationAlgebra f h) :
+  ∃ c a, ∀ (x : Fin n → ℝ), ↑u x = c + ∑ i, a i * x i
+'MitterLean.strongMitterCorankOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MitterLean.affineSmoothObservations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MitterLean.smoothMultiplierDimension' depends on axioms: [propext, Classical.choice, Quot.sound]
